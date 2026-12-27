@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<title>ورشة — مرجع الميكانيكا 3D</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"./three.module.js","three/addons/":"./"}}
+</script>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<main id="home" class="screen">
+  <div class="home-top">
+    <div class="logo">ورشة</div>
+    <p class="tag">مرجع الميكانيكا ثلاثي الأبعاد. افتح الماكينة، دوّرها، واضغط على أي قطعة تطلع لك اسمها ووظيفتها وإيه اللي بيحصل لما تبوظ.</p>
+  </div>
+  <h2 class="sec-h">الماكينات</h2>
+  <div id="machineList" class="machines"></div>
+  <h2 class="sec-h">الخطة</h2>
+  <ol class="plan">
+    <li><b>الحركة</b><span>محرك، ناقل حركة، فرامل، تعليق، توجيه</span><em>جاري</em></li>
+    <li><b>الكهربا</b><span>بطارية، موتور، انفرتر، شحن</span><em>بعدين</em></li>
+    <li><b>السوفتوير والسنسورات</b><span>كمبيوتر المحرك، CAN، القيادة المساعدة</span><em>بعدين</em></li>
+    <li><b>العسكري</b><span>مقاتلات، دبابات، مسيّرات</span><em>بعدين</em></li>
+  </ol>
+  <footer class="credits">
+    الموديل ثلاثي الأبعاد وبيانات القطع مبنية على <b>Engine-Atlas</b> (رخصة MIT) — ومحتواه العربي مبني على نسخته العربية.
+  </footer>
+</main>
+
+<!-- ============ MACHINE ============ -->
+<main id="machineView" class="screen hidden">
+  <header class="bar">
+    <button id="backBtn" class="icon" aria-label="رجوع">‹</button>
+    <div class="bar-title"><b id="mTitle">محرك</b><span id="mSub"></span></div>
+    <button id="aboutBtn" class="icon" aria-label="عن الماكينة">؟</button>
+  </header>
+
+  <div id="stage">
+    <canvas id="gl"></canvas>
+
+    <div id="systemsRail" class="rail" aria-label="أنظمة الماكينة"></div>
+
+    <div class="tools">
+      <button class="tool" data-tool="explode" aria-pressed="false">تفكيك</button>
+      <button class="tool" data-tool="section" aria-pressed="false">مقطع</button>
+      <button class="tool" data-tool="run" aria-pressed="false">تشغيل</button>
+      <button class="tool" data-tool="views" aria-pressed="false">زوايا</button>
+    </div>
+
+    <div id="panelExplode" class="panel hidden">
+      <div class="panel-h">درجة التفكيك</div>
+      <div class="levels" id="explodeLevels">
+        <button data-v="0">كامل</button><button data-v="1">بلا أغطية</button>
+        <button data-v="2">بلا رأس</button><button data-v="3">مفكوك</button>
+      </div>
+    </div>
+
+    <div id="panelSection" class="panel hidden">
+      <div class="panel-h">مستوى القطع</div>
+      <input id="sectionRange" type="range" min="-100" max="100" value="0" aria-label="مستوى القطع">
+      <div class="levels" id="sectionAxis">
+        <button data-ax="x">عرضي</button><button data-ax="y">رأسي</button><button data-ax="z">طولي</button>
+      </div>
+    </div>
+
+    <div id="panelViews" class="panel hidden">
+      <div class="panel-h">الزاوية</div>
+      <div class="levels" id="viewBtns">
+        <button data-view="fi">أمامي</button><button data-view="fe">أمامي عادم</button>
+        <button data-view="ri">خلفي</button><button data-view="top_i">من فوق</button>
+        <button data-view="low_i">من تحت</button><button data-view="intake">ناحية الهوا</button>
+        <button data-view="exhaust">ناحية العادم</button><button data-view="iso">ثلاثي</button>
+      </div>
+    </div>
+
+    <div id="statusBadge" class="badge hidden"></div>
+    <div id="loading" class="loading">
+      <div class="spinner"></div><span id="loadingText">بحمّل الماكينة…</span>
+      <div class="bar-progress"><i id="loadBar"></i></div>
+    </div>
+  </div>
+
+  <section id="panelArea" class="panel-area">
+    <div id="pane3d" class="pane">
+      <div id="partCard" class="partcard">
+        <div class="hint">
+          <b>اضغط على أي قطعة في الموديل</b>
+          <span>تطلع لك باسمها ووظيفتها، أو اختار نظام من الشريط فوق وابدأ من قائمة القطع.</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="paneParts" class="pane hidden">
+      <div class="searchbar"><input id="partSearch" type="search" placeholder="دوّر على قطعة بالعربي أو الإنجليزي…" aria-label="بحث"></div>
+      <div id="partsList" class="partslist"></div>
+    </div>
+
+    <div id="paneLessons" class="pane hidden">
+      <div id="lessonList" class="lessons"></div>
+      <div id="lessonView" class="lessonview hidden"></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="3d">الموديل</button>
+    <button class="tab" data-tab="parts">القطع</button>
+    <button class="tab" data-tab="lessons">الدروس</button>
+  </nav>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

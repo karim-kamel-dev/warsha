@@ -1,0 +1,12 @@
+[
+ {
+  "id": "engine",
+  "name_ar": "محرك بنزين",
+  "name_en": "Petrol engine",
+  "kind": "engine",
+  "parts": 61,
+  "systems": 8,
+  "status": "ready",
+  "machine": "machine.json"
+ }
+]
