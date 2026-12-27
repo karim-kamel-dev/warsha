@@ -1,12 +1,26 @@
 [
  {
-  "id": "engine",
+  "id": "engine-inline4",
   "name_ar": "محرك بنزين",
   "name_en": "Petrol engine",
   "kind": "engine",
   "parts": 61,
   "systems": 8,
   "status": "ready",
-  "machine": "machine.json"
+  "machine": "machines/engine-inline4/machine.json",
+  "rig": "machines/engine-inline4/rig.json",
+  "model": "machines/engine-inline4/engine.glb"
+ },
+ {
+  "id": "gearbox",
+  "name_ar": "ناقل حركة يدوي",
+  "name_en": "Manual gearbox",
+  "kind": "transmission",
+  "parts": 48,
+  "systems": 7,
+  "status": "ready",
+  "machine": "machines/gearbox/machine.json",
+  "rig": "machines/gearbox/rig.json",
+  "model": "machines/gearbox/engine.glb"
  }
 ]

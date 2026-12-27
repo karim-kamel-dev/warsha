@@ -8,6 +8,7 @@ import { LESSONS } from './lessons.js';
 const $ = (s) => document.querySelector(s);
 const rad = (d) => d * Math.PI / 180;
 const clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const norm = (s) => String(s).replace(/[^A-Za-z0-9]+/g, '_').toLowerCase().replace(/^_+|_+$/g, '');
 const smooth = (x) => { const k = clamp01(x); return k * k * (3 - 2 * k); };
 
 const STROKE_AR = { power: 'اشتعال ودفع', exhaust: 'عادم', intake: 'سحب', compression: 'ضغط' };
@@ -100,6 +101,7 @@ async function buildHome() {
     wrap.appendChild(b);
   }
   for (const s of SOON) {
+    if (list.some(m => (m.name_ar || '').includes(s.name_ar) || (s.name_ar || '').includes(m.name_ar))) continue;
     const d = document.createElement('div');
     d.className = 'mcard soon';
     d.innerHTML = `<span class="mi">${s.icon}</span>
@@ -117,19 +119,21 @@ async function openMachine(entry) {
   $('#loadBar').style.width = '4%';
   $('#loadingText').textContent = 'بحمّل بيانات الماكينة…';
   try {
-    const machine = await getJSON('./' + entry.machine);
+    const machineUrl = entry.machine || 'machine.json';
+    S.baseDir = machineUrl.includes('/') ? machineUrl.slice(0, machineUrl.lastIndexOf('/') + 1) : '';
+    const machine = await getJSON('./' + machineUrl);
     S.machine = machine;
     S.parts = machine.parts.slice().sort((a, b) => a.order - b.order);
     S.byId = new Map(S.parts.map(p => [p.id, p]));
     S.systems = machine.systems;
     $('#mTitle').textContent = machine.title_ar;
     $('#mSub').textContent = `${machine.parts.length} قطعة · ${machine.systems.length} أنظمة`;
-    S.rig = await getJSON('./rig.json');
+    S.rig = await getJSON('./' + (entry.rig || 'rig.json'));
     buildSystemsRail();
     buildPartsList();
     buildLessons();
     $('#loadingText').textContent = 'بحمّل الموديل ثلاثي الأبعاد…';
-    await loadModel('./' + machine.model);
+    await loadModel('./' + (S.baseDir || '') + (machine.model || 'engine.glb'));
     $('#loadBar').style.width = '100%';
     S.ready = true;
     $('#loading').classList.add('hidden');
@@ -160,24 +164,42 @@ function loadModel(url) {
 function buildRecords(gltfScene) {
   const boneById = new Map((S.rig?.bones || []).map(b => [b.id, b]));
   const unitByMesh = new Map();
-  for (const p of S.parts) for (const m of p.mesh) unitByMesh.set(m, p.id);
+  for (const p of S.parts) for (const m of p.mesh) { unitByMesh.set(norm(m), p.id); unitByMesh.set(m, p.id); }
   const palette = S.rig?.palette || {};
   const nodes = [];
+  const hideList = (S.machine && S.machine.hide) || [];
   gltfScene.traverse(o => { if (o.isMesh) nodes.push(o); });
   for (const mesh of nodes) {
     const name = mesh.name;
-    const unitId = unitByMesh.get(name) || null;
+    if (hideList.some(h => norm(h) === norm(name))) { mesh.visible = false; mesh.userData.hidden = true; continue; }
+    const unitId = unitByMesh.get(name) || unitByMesh.get(norm(name)) || null;
     let bone = boneById.get(name);
     if (!bone) {
       // nodes without rig data: keep them still, borrow their unit's first move set
       const sib = (S.rig?.bones || []).find(b => b.unit === unitId);
       bone = { id: name, unit: unitId, layer: 0, mat: sib ? sib.mat : 'cast_alu', ex: sib ? sib.ex : [], kin: null, run: false };
     }
-    const pal = palette[bone.mat] || palette.cast_alu || { c: 0x9aa7b4, r: 0.6, m: 0.4 };
-    const mat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(pal.c), roughness: pal.r, metalness: pal.m,
-      side: THREE.DoubleSide, clippingPlanes: [], clipShadows: false
-    });
+    let mat;
+    if (S.rig && S.rig.useModelMaterials && mesh.material) {
+      mat = mesh.material.clone();
+      mat.side = THREE.DoubleSide;
+      mat.clippingPlanes = [];
+      const seeThrough = mesh.material.transparent || mesh.material.opacity < 1;
+      mat.transparent = seeThrough;
+      mat.depthWrite = !seeThrough;
+    } else {
+      const pal = palette[bone.mat] || palette.cast_alu || { c: 0x9aa7b4, r: 0.6, m: 0.4 };
+      mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(pal.c), roughness: pal.r, metalness: pal.m,
+        side: THREE.DoubleSide, clippingPlanes: [], clipShadows: false
+      });
+    }
+    const ghosts = (S.machine && S.machine.ghost) || [];
+    if (ghosts.includes(name)) {
+      mat.transparent = true;
+      mat.opacity = 0.22;
+      mat.depthWrite = false;
+    }
     mesh.material = mat;
     mesh.castShadow = false; mesh.receiveShadow = false;
     mesh.userData.unit = unitId;
@@ -196,7 +218,39 @@ function buildRecords(gltfScene) {
     if (!S.unitRecords.has(unitId)) S.unitRecords.set(unitId, []);
     S.unitRecords.get(unitId).push(rec);
   }
+  const sc = gltfScene.getWorldScale(new THREE.Vector3());
+  S.sceneScale = sc.x || 1;
   root.add(gltfScene);
+  const whole = new THREE.Box3();
+  for (const rec of S.records) {
+    if (!rec.mesh.geometry.boundingBox) rec.mesh.geometry.computeBoundingBox();
+    whole.union(rec.mesh.geometry.boundingBox.clone().applyMatrix4(rec.mesh.matrixWorld));
+  }
+  const wc = whole.getCenter(new THREE.Vector3());
+  const wr = Math.max(whole.getSize(new THREE.Vector3()).length(), 0.2);
+  for (const rec of S.records) {
+    if (rec.ex && rec.ex.length) continue;
+    const part = S.byId.get(rec.unit);
+    const shell = part && part.shell;
+    const packEx = part && part.explode;
+    let dir;
+    if (packEx && packEx.dir) {
+      dir = new THREE.Vector3(packEx.dir[0] || 0, packEx.dir[1] || 0, packEx.dir[2] || 0);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 1, 0);
+      dir.normalize().multiplyScalar(wr * (shell ? 0.55 : 0.30));
+      const stage = Math.max(1, Math.min(3, packEx.stage || 1));
+      rec.ex = [[stage, dir.x, dir.y, dir.z]];
+    } else {
+      const c = rec.mesh.geometry.boundingBox.clone().applyMatrix4(rec.mesh.matrixWorld).getCenter(new THREE.Vector3());
+      dir = c.clone().sub(wc);
+      if (dir.lengthSq() < 1e-6) dir.set(0, 1, 0);
+      dir.normalize().multiplyScalar(wr * (shell ? 0.55 : 0.14));
+      rec.ex = shell
+        ? [[1, dir.x, dir.y, dir.z], [2, dir.x * 0.6, dir.y * 0.6, dir.z * 0.6]]
+        : [[1, dir.x * 0.35, dir.y * 0.35, dir.z * 0.35], [2, dir.x * 0.65, dir.y * 0.65, dir.z * 0.65]];
+    }
+  }
+  console.log('DBG records', S.records.length, 'withEx', S.records.filter(r => r.ex.length).length, 'shells', S.records.filter(r => S.byId.get(r.unit)?.shell).length, 'hide', JSON.stringify(hideList), 'last', JSON.stringify(S.records.slice(-2).map(r=>r.id)));
   // bounds per unit
   for (const [uid, recs] of S.unitRecords) {
     const box = new THREE.Box3();
@@ -265,16 +319,27 @@ function explodeOffset(rec, E, out) {
   return out;
 }
 
+let dbgG = false;
 function updateTransforms() {
+  if (!dbgG && S.explodeNow > 2.9) {
+    dbgG = true;
+    const pick = S.records.filter(r => /housing|cover|Gear_oil|Input/i.test(r.id)).map(r => ({ id: r.id, unit: r.unit, shell: !!(S.byId.get(r.unit) || {}).shell, ex: r.ex, off: r.offset.toArray().map(v => +v.toFixed(3)) }));
+    console.log('DBGG', JSON.stringify({ n: S.records.length, ex: S.explodeNow, pick }));
+  }
   const K = S.rig?.kin;
   for (const rec of S.records) {
     explodeOffset(rec, S.explodeNow, rec.offset);
+    const inv = 1 / (S.sceneScale || 1);
     const kin = K ? kinMatrix(K, rec, S.theta, mK) : mK.identity();
-    rec.holder.matrix.makeTranslation(rec.offset.x, rec.offset.y, rec.offset.z).multiply(kin);
+    rec.holder.matrix.makeTranslation(rec.offset.x * inv, rec.offset.y * inv, rec.offset.z * inv).multiply(kin);
     rec.holder.matrixWorldNeedsUpdate = true;
     if (rec.kin && rec.kin.t === 'spin' && S.running) {
       rec.mesh.rotation.x = rad(S.theta * rec.kin.ratio);
     }
+  }
+  if (!window.__dbgEnd) {
+    const h = S.records.find(r => /Gearbox_housing/i.test(r.id));
+    if (h) { window.__dbgEnd = 1; console.log('DBGEND', JSON.stringify({ off: h.offset.toArray().map(v=>+v.toFixed(3)), m: Array.from(h.holder.matrix.elements).slice(12,15).map(v=>+v.toFixed(3)), auto: h.holder.matrixAutoUpdate, vis: h.mesh.visible })); }
   }
 }
 
@@ -303,6 +368,7 @@ function startLoop() {
       if (k >= 1) S.fly = null;
     }
     updateTransforms();
+    if (Math.abs(S.explodeNow - (S.exApplied ?? -1)) > 0.02) { S.exApplied = S.explodeNow; applyHighlight(); }
     if (S.running) updateStrokeBadge();
     controls.update();
     renderer.render(scene, camera);
@@ -319,7 +385,7 @@ function perfTick(t) {
   if (dt > 2500) {
     const fps = Math.round(perfFrames * 1000 / dt);
     const pr = renderer.getPixelRatio();
-    console.log('PERF', JSON.stringify({ fps, pixelRatio: pr, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }));
+    console.log('PERF', JSON.stringify({ fps, pixelRatio: pr, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, ex: +S.explodeNow.toFixed(2), exT: S.explodeTarget }));
     if (fps < 28 && pr > 1 && perfChecked < 2) { renderer.setPixelRatio(1); perfChecked++; resize(); }
     perfFrames = 0; perfT0 = t;
   }
@@ -415,7 +481,7 @@ function focusUnit(uid) {
   if (box.isEmpty()) return;
   const c = box.getCenter(new THREE.Vector3());
   const dir = new THREE.Vector3(...(VIEW_DIRS[p.view] || VIEW_DIRS.iso)).normalize();
-  const dist = Math.max(fitDistance(box, dir, 1.9), 0.30);
+  const dist = Math.max(fitDistance(box, dir, 2.6), 0.34);
   flyTo(c.clone().add(dir.multiplyScalar(dist)), c, 480);
 }
 
@@ -453,7 +519,7 @@ function applyHighlight() {
       rec.mat.emissiveIntensity = 0.55;
       rec.mat.opacity = 1; rec.mat.transparent = false;
     } else if (dim) {
-      rec.mat.color.copy(rec.baseColor).multiplyScalar(0.42);
+      rec.mat.color.copy(rec.baseColor).multiplyScalar(0.58);
       rec.mat.emissive = new THREE.Color(0x000000);
       rec.mat.emissiveIntensity = 0;
     } else {
@@ -463,9 +529,23 @@ function applyHighlight() {
     }
     rec.mat.needsUpdate = true;
   }
+  for (const rec of S.records) {
+    const part = S.byId.get(rec.unit);
+    if (!part || !part.shell) continue;
+    const f = 1 - 0.86 * smooth(S.explodeNow);
+    const wantTransparent = f < 0.985;
+    if (rec.mat.transparent !== wantTransparent) { rec.mat.transparent = wantTransparent; rec.mat.depthWrite = !wantTransparent; }
+    rec.mat.opacity = f;
+    rec.mat.needsUpdate = true;
+  }
 }
 
 /* ---------------- part card ---------------- */
+function machineLessons() {
+  const id = S.machine?.id || 'engine';
+  return LESSONS.map((l, i) => ({ l, i })).filter(x => (x.l.machine || 'engine') === id);
+}
+
 function render3dHome() {
   const card = $('#partCard');
   const total = S.parts.length;
@@ -477,7 +557,8 @@ function render3dHome() {
     <div class="quicklessons" id="quickLessons"></div>
     <div class="sysgrid" id="sysGrid"></div>`;
   const ql = $('#quickLessons');
-  LESSONS.slice(0, 3).forEach((l, i) => {
+  if (!machineLessons().length) ql.remove();
+  machineLessons().slice(0, 3).forEach(({ l, i }) => {
     const b = document.createElement('button');
     b.className = 'qchip';
     b.innerHTML = `<span>${i + 1}</span>${l.title}`;
@@ -495,15 +576,30 @@ function render3dHome() {
   }
 }
 
+/* lightbox: tap a part image to see it big */
+function openLightbox(src) {
+  const ov = document.createElement('div');
+  ov.className = 'lb';
+  ov.innerHTML = `<img src="${src}" alt="">`;
+  ov.onclick = () => ov.remove();
+  document.body.appendChild(ov);
+  return ov;
+}
+document.addEventListener('click', (e) => {
+  const img = e.target.closest('.pimg img');
+  if (img) { e.preventDefault(); openLightbox(img.getAttribute('src')); }
+});
+
 function partImages(p) {
   const im = p.images || {};
-  const have = ['iso', 'inplace', 'section'].filter(k => im[k]);
+  const LBL = { iso: 'القطعة لوحدها', inplace: 'مكانها في الماكينة', cut: 'مقطع بغلاف الماكينة', section: 'مقطع' };
+  const have = ['iso', 'inplace', 'cut', 'section'].filter(k => im[k]);
   if (!have.length) return '';
-  const base = './';
-  return `<div class="pimgs">${have.map(k => `
+  const base = './' + (S.baseDir || '');
+  return `<div class="pimgs${have.length > 3 ? ' wrap' : ''}">${have.map(k => `
     <figure class="pimg">
-      <img src="${base}${im[k]}" alt="${p.name_ar} — ${k}" loading="lazy">
-      <figcaption>${k === 'iso' ? 'القطعة لوحدها' : k === 'inplace' ? 'مكانها في الماكينة' : 'مقطع'}</figcaption>
+      <img src="${base}${im[k]}" alt="${p.name_ar} — ${LBL[k]}" loading="lazy">
+      <figcaption>${LBL[k]}</figcaption>
     </figure>`).join('')}</div>`;
 }
 
@@ -582,7 +678,7 @@ function renderPartsList() {
   for (const s of S.systems) {
     if (S.system && s.id !== S.system) continue;
     const items = S.parts.filter(p => p.system === s.id)
-      .filter(p => !q || (p.name_ar + ' ' + p.name_en + ' ' + p.name_en_tech).toLowerCase().includes(q));
+      .filter(p => !q || ((p.name_ar || '') + ' ' + (p.name_en || '') + ' ' + (p.name_en_tech || '') + ' ' + ((p.synonyms_ar || []).join(' '))).toLowerCase().includes(q));
     if (!items.length) continue;
     const g = document.createElement('div');
     g.className = 'sysgroup';
@@ -604,7 +700,12 @@ function renderPartsList() {
 function buildLessons() {
   const wrap = $('#lessonList');
   wrap.innerHTML = '';
-  LESSONS.forEach((l, i) => {
+  const mine = machineLessons();
+  if (!mine.length) {
+    wrap.innerHTML = '<div class="hint"><b>دروس الماكينة دي لسه بتتكتب</b><span>القطع والموديل شغالين دلوقتي؛ الدروس بتوصل مع حزمة المحتوى.</span></div>';
+    return;
+  }
+  mine.forEach(({ l, i }) => {
     const b = document.createElement('button');
     b.className = 'lcard';
     b.innerHTML = `<span class="lnum">${i + 1}</span><span class="lt"><b>${l.title}</b><span>${l.sub || ''}</span></span>`;
@@ -777,9 +878,17 @@ buildHome();
   const start = async () => {
     const list = await getJSON('./index.json').catch(() => []);
     if (!list.length) return;
-    await openMachine(list[0]);
+    const pick = q.get('mid');
+    await openMachine(list.find(m => m.id === pick) || list[0]);
     if (q.get('run') === '1') setRun(true);
-    if (q.has('explode')) setExplode(Number(q.get('explode')));
+    if (q.has('explode')) { setExplode(Number(q.get('explode'))); if (q.get('instant') === '1') { S.explodeNow = Number(q.get('explode')); S.explodeTween = null; } }
+    if (q.get('lb')) {
+      setTimeout(() => {
+        const im = document.querySelectorAll('#partCard .pimg img');
+        const n = Number(q.get('lb'));
+        if (im[n]) openLightbox(im[n].getAttribute('src'));
+      }, 800);
+    }
     if (q.get('section') === '1') { S.sectionOn = true; updateSection(); document.querySelector('[data-tool="section"]').setAttribute('aria-pressed','true'); }
     if (q.get('tab')) setTab(q.get('tab'));
     if (q.get('sys')) setSystem(q.get('sys'));
