@@ -1,0 +1,2502 @@
+{
+ "id": "engine-inline4",
+ "title_ar": "محرك بنزين رباعي الأسطوانات ٢.٠ لتر",
+ "title_en": "2.0 L inline-4 petrol engine",
+ "summary_ar": "محرك بنزين أربع أسطوانات، سعة ٢ لتر، كامتين علويين (DOHC) و١٦ صمام، حقن في ممر السحب، وسير توقيت جنزير. الأبعاد من الموديل: قطر الأسطوانة ٨٦ مم والشوط ٨٦ مم، ترتيب الاشتعال ١-٣-٤-٢. ده محرك عام مش موديل عربية معينة، وكل قطعة فيه ميش منفصل باسمها.",
+ "model": "engine.glb",
+ "source": {
+  "model_name": "Engine Atlas",
+  "model_url": "https://github.com/SampleSize1/Engine-Atlas",
+  "model_license": "CC BY 4.0 — 3D model © SampleSize_1 (samplesize1.com)",
+  "model_license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "code_license": "MIT",
+  "note": "أسماء القطع ووصفها بالإنجليزي في بيانات الموديل الأصلي، والنص العربي مكتوب هنا اعتمادًا عليها."
+ },
+ "units": "meters",
+ "up_axis": "Y",
+ "systems": [
+  {
+   "id": "bottom",
+   "name_ar": "قاع الموتور: البلوك والكرنك والبساتم",
+   "name_en": "Bottom end: block, crank and pistons",
+   "tip": "هنا بتتحول قوة الاحتراق لحركة دورانية. الترتيب: البستم يستقبل الضغط، الذراع ينقله، الكرنك يلفه.",
+   "subs": [
+    {
+     "id": "b_block",
+     "name_ar": "البلوك والكرنك"
+    },
+    {
+     "id": "b_pistons",
+     "name_ar": "البساتم والأذرع"
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "name_ar": "الرأس والكامات والصمامات",
+   "name_en": "Top end: head, cams and valves",
+   "tip": "الرأس هو اللي بيخلي البلوك موتور: فيه غرف الاحتراق والصمامات والكامات اللي بتفتحها في وقتها.",
+   "subs": [
+    {
+     "id": "t_head",
+     "name_ar": "الرأس والأغطية"
+    },
+    {
+     "id": "t_valves",
+     "name_ar": "الكامات والصمامات"
+    },
+    {
+     "id": "t_timing",
+     "name_ar": "الجنزير والتوقيت"
+    }
+   ]
+  },
+  {
+   "id": "air_fuel",
+   "name_ar": "الهواء والوقود",
+   "name_en": "Air and fuel",
+   "tip": "الموتور محتاج هوا وبنزين بنسبة معينة. الخانق ينظم الهوا، البخاخ يرش البنزين، والكمبيوتر يظبط الاتنين.",
+   "subs": [
+    {
+     "id": "air_all",
+     "name_ar": "الهواء والوقود"
+    }
+   ]
+  },
+  {
+   "id": "exhaust",
+   "name_ar": "العادم",
+   "name_en": "Exhaust",
+   "tip": "الغازات المحروقة لازم تخرج بسرعة، وبعدها الكاتاليزر ينضفها قبل الجو.",
+   "subs": [
+    {
+     "id": "exhaust_all",
+     "name_ar": "العادم"
+    }
+   ]
+  },
+  {
+   "id": "electrical",
+   "name_ar": "الكهربا والإشعال والاستارت",
+   "name_en": "Ignition, starting and charging",
+   "tip": "الموتور محتاج شرارة في وقته، ومارش يلفه، ودينامو يفضل يشحن البطارية وهو شغال.",
+   "subs": [
+    {
+     "id": "e_ignition",
+     "name_ar": "الإشعال"
+    },
+    {
+     "id": "e_power",
+     "name_ar": "الدوارة والشحن"
+    },
+    {
+     "id": "e_sensors",
+     "name_ar": "الحساسات"
+    }
+   ]
+  },
+  {
+   "id": "lube",
+   "name_ar": "التزييت",
+   "name_en": "Lubrication",
+   "tip": "الزيت هو اللي بيخلي المعدن يلف على معدن من غير ما يتآكل. لو ضغطه قل، الموتور بيموت بسرعة.",
+   "subs": [
+    {
+     "id": "lube_all",
+     "name_ar": "التزييت"
+    }
+   ]
+  },
+  {
+   "id": "cooling",
+   "name_ar": "التبريد",
+   "name_en": "Cooling",
+   "tip": "ثلث طاقة البنزين بتطلع حرارة. لو الماية ما لفتش، الرأس بيتلوي والجوان بيضرب.",
+   "subs": [
+    {
+     "id": "cooling_all",
+     "name_ar": "التبريد"
+    }
+   ]
+  },
+  {
+   "id": "belt",
+   "name_ar": "سير الملحقات والبكرات",
+   "name_en": "Accessory belt drive",
+   "tip": "سير واحد بيلف الدينامو وطلمبة الماية والكمبروسر من بكرة الكرنك.",
+   "subs": [
+    {
+     "id": "belt_all",
+     "name_ar": "السير والبكرات"
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "block",
+   "mesh": [
+    "block"
+   ],
+   "name_ar": "جسم المحرك (البلوك)",
+   "name_ar_short": "البلوك",
+   "name_en": "Engine block",
+   "name_en_tech": "Cylinder block",
+   "system": "bottom",
+   "sub": "b_block",
+   "order": 1,
+   "layer": 1,
+   "function": "الجسم الأساسي اللي فيه أسطوانات الموتور وممرات الماية والزيت وكراسي الكرنك. كل حاجة تانية بتتركب عليه.",
+   "failure": "شرخ من السخونة أو التجمد بيسبب تسريب ماية وزيت، وأحيانًا ماية في الزيت. تآكل الأسطوانات بيخلي الموتور يحرق زيت ويفقد كبس.",
+   "location": "الجزء الضخم في نص الموتور، تحته الكارتير وفوقه الرأس.",
+   "recognize": "كتلة حديد/ألومنيوم كبيرة فيها فتحات الأسطوانات من فوق، وفتحات الكراسي من تحت، وفيها ممرات ماية على الجنبين.",
+   "view": "front",
+   "synonyms_ar": [
+    "البلوك",
+    "cylinder block"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     1,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/block__iso.png",
+    "inplace": "parts/block__inplace.png",
+    "section": "parts/block__section.png"
+   }
+  },
+  {
+   "id": "crankshaft",
+   "mesh": [
+    "crank"
+   ],
+   "name_ar": "عمود المرفق (الكرنك)",
+   "name_ar_short": "الكرنك",
+   "name_en": "Crankshaft",
+   "name_en_tech": "Crankshaft",
+   "system": "bottom",
+   "sub": "b_block",
+   "order": 2,
+   "layer": 3,
+   "function": "بياخد الدفع لتحت من البساتم ويحوّله لحركة دورانية. مرفقاته (المجاري) مظبوطة بزوايا عشان كل بستم يشتغل في شوط مختلف ويطلع عزم ناعم.",
+   "failure": "تآكل المجاري أو الكراسي: صوت طقطقة تقيلة من تحت الموتور بتزيد مع الحمل، وانخفاض ضغط الزيت. في الحالة الوحشية الكرنك يتكسر.",
+   "location": "في قلب البلوك من تحت، ماسكه ٥ كراسي رئيسية.",
+   "recognize": "عمود طويل تقيل بيه مرفقات (زوايا) ومجاري ملساء مصقولة، في مقدمته ترس التوقيت وفي مؤخرته الفلام.",
+   "view": "low",
+   "synonyms_ar": [
+    "الكرنك",
+    "crank"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     -0.19,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/crankshaft__iso.png",
+    "inplace": "parts/crankshaft__inplace.png",
+    "section": "parts/crankshaft__section.png"
+   }
+  },
+  {
+   "id": "main_bearings",
+   "mesh": [
+    "main_brg_u1",
+    "main_brg_l1",
+    "main_brg_u2",
+    "main_brg_l2",
+    "main_brg_u3",
+    "main_brg_l3",
+    "main_brg_u4",
+    "main_brg_l4",
+    "main_brg_u5",
+    "main_brg_l5"
+   ],
+   "name_ar": "الكراسي الرئيسية (سبائك الكرنك)",
+   "name_ar_short": "كراسي الكرنك",
+   "name_en": "Main bearings",
+   "name_en_tech": "Main bearing shells",
+   "system": "bottom",
+   "sub": "b_block",
+   "order": 3,
+   "layer": 3,
+   "function": "نصين قشرة معدنية (سبيكة) بين الكرنك والبلوك، بيخلوا الكرنك يلف على طبقة زيت رقيقة من غير تلامس معدني.",
+   "failure": "لو الزيت قل أو اتأخر تغييره: تآكل السبيكة، صوت طقطقة تقيلة، وانخفاض ضغط الزيت، وفي النهاية الكرنك يتأذى.",
+   "location": "بين الكرنك وأغطية الكراسي في قاع البلوك، ٥ أزواج في موتور ٤ سلندر.",
+   "recognize": "أنصاف حلقات معدنية رقيقة لامعة بحواف مشطوفة، فيها خرم زيت، وبتتبدل بمقاسات (standard و undersize).",
+   "view": "low",
+   "synonyms_ar": [
+    "سبائك الكرنك",
+    "main bearing"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     -0.105,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/main_bearings__iso.png",
+    "inplace": "parts/main_bearings__inplace.png",
+    "section": "parts/main_bearings__section.png"
+   }
+  },
+  {
+   "id": "main_caps",
+   "mesh": [
+    "main_cap_1",
+    "main_cap_2",
+    "main_cap_3",
+    "main_cap_4",
+    "main_cap_5"
+   ],
+   "name_ar": "أغطية الكراسي (أقفال الكرنك)",
+   "name_ar_short": "أغطية الكراسي",
+   "name_en": "Main bearing caps",
+   "name_en_tech": "Main bearing cap",
+   "system": "bottom",
+   "sub": "b_block",
+   "order": 4,
+   "layer": 3,
+   "function": "بتقفل الكرنك في مكانه وبتضغط السبيكة على مجره، وبتحدد محور الدوران بدقة.",
+   "failure": "لو مرتخية: طقطقة وصوت خبط، وتآكل السبيكة. ومش بترجع إلا في نفس مكانها وبنفس الاتجاه.",
+   "location": "قاع البلوك، تحته الكارتير، ٥ قطع بالترتيب من قدام لورا.",
+   "recognize": "قطع معدنية سميكة مربعة/مثلثة، كل واحدة ماسكة بمسمارين، ومرقّمة بأرقام متسلسلة.",
+   "view": "low",
+   "synonyms_ar": [
+    "أقفال الكرنك",
+    "main cap"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     -0.3,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/main_caps__iso.png",
+    "inplace": "parts/main_caps__inplace.png",
+    "section": "parts/main_caps__section.png"
+   }
+  },
+  {
+   "id": "pistons",
+   "mesh": [
+    "piston_1",
+    "piston_2",
+    "piston_3",
+    "piston_4"
+   ],
+   "name_ar": "البساتم (المكابس)",
+   "name_ar_short": "البستم",
+   "name_en": "Pistons",
+   "name_en_tech": "Piston",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 5,
+   "layer": 3,
+   "function": "بتستقبل ضغط الاحتراق وتتحرك لفوق وتحت جوه الأسطوانة، وبتحول القوة للذراع اللي بيلف الكرنك.",
+   "failure": "تآكل أو قفش من السخونة أو نقص الزيت: صوت خبط جوه الموتور، حرقة زيت (دخان أزرق)، فقدان كبس، والموتور يرفض يدور.",
+   "location": "جوه كل أسطوانة في البلوك، متوصلة بالذراع من تحت.",
+   "recognize": "قطعة ألومنيوم أسطوانية بقاع مسطح وفتحة للمسمار (pin)، وفوقها حلقات، وفي قاعها فتحة لمسمار الذراع.",
+   "view": "front",
+   "synonyms_ar": [
+    "البستم",
+    "piston",
+    "مكبس"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.23,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/pistons__iso.png",
+    "inplace": "parts/pistons__inplace.png",
+    "section": "parts/pistons__section.png"
+   }
+  },
+  {
+   "id": "comp_rings",
+   "mesh": [
+    "ring_1_1",
+    "ring_1_2",
+    "ring_2_1",
+    "ring_2_2",
+    "ring_3_1",
+    "ring_3_2",
+    "ring_4_1",
+    "ring_4_2"
+   ],
+   "name_ar": "حلقات الضغط",
+   "name_ar_short": "حلقات الكبس",
+   "name_en": "Compression rings",
+   "name_en_tech": "Compression ring",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 6,
+   "layer": 3,
+   "function": "بتقفل الغاز جوه غرفة الاحتراق وتمنع الكبس يهرب من بين البستم والأسطوانة، وبتنقل الحرارة من البستم للبلوك.",
+   "failure": "لو اتآكلت أو كسرت: كبس ضعيف، فقدان قوة، دخان أزرق، واستهلاك زيت، وضغط في الكارتير.",
+   "location": "أعلى البستم، في مجاري على جسمه، أول حلقتين من فوق.",
+   "recognize": "حلقات معدنية رقيقة مفتوحة من مكان واحد، أول حلقتين لامعتين، والتالتة (الزيت) فيها فتحات تنقيط.",
+   "view": "front",
+   "synonyms_ar": [
+    "حلقات الكبس",
+    "compression ring"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.29,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/comp_rings__iso.png",
+    "inplace": "parts/comp_rings__inplace.png",
+    "section": "parts/comp_rings__section.png"
+   }
+  },
+  {
+   "id": "oil_rings",
+   "mesh": [
+    "ring_1_3",
+    "ring_2_3",
+    "ring_3_3",
+    "ring_4_3"
+   ],
+   "name_ar": "حلقة الزيت",
+   "name_ar_short": "حلقة الزيت",
+   "name_en": "Oil control ring",
+   "name_en_tech": "Oil control ring",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 7,
+   "layer": 3,
+   "function": "بتكشط الزيت الزايد من على جدار الأسطوانة وترجّعه للكارتير عشان الموتور ما يحرقش زيت.",
+   "failure": "لو اتآكلت: الموتور يبدأ ياكل زيت، دخان أزرق من الشكمان خاصة بعد التباطؤ، وبواقي كربون على البوجيهات.",
+   "location": "آخر حلقة من تحت على البستم (التالتة).",
+   "recognize": "حلقة أتخن من حلقات الكبس، فيها فتحات تنقيط واضحة، وفيها سوستة داخلية في بعض الأنواع.",
+   "view": "front",
+   "synonyms_ar": [
+    "حلقة الزيت",
+    "oil ring"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.26,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_rings__iso.png",
+    "inplace": "parts/oil_rings__inplace.png",
+    "section": "parts/oil_rings__section.png"
+   }
+  },
+  {
+   "id": "piston_pins",
+   "mesh": [
+    "pin_1",
+    "pin_2",
+    "pin_3",
+    "pin_4"
+   ],
+   "name_ar": "مسامير البستم (بين)",
+   "name_ar_short": "مسمار البستم",
+   "name_en": "Piston pins",
+   "name_en_tech": "Piston pin (wrist pin)",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 8,
+   "layer": 3,
+   "function": "بتوصل البستم بالذراع وتسمح للبستم يلف شوية حوالين نفسه بسلاسة.",
+   "failure": "لو اتآكل أو القفل بتاعه طار: صوت خبط معدني رفيع مع الحمل، وتآكل في البستم والذراع.",
+   "location": "جوه البستم في النص، وماسك رأس الذراع الصغير.",
+   "recognize": "أسطوانة معدنية مصقولة مجوّفة، بتدخل في فتحة البستم من الجنبين، وماسكة بقفلين (circlips).",
+   "view": "front",
+   "synonyms_ar": [
+    "بين البستم",
+    "wrist pin",
+    "gudgeon pin"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0.078,
+     0.23,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/piston_pins__iso.png",
+    "inplace": "parts/piston_pins__inplace.png",
+    "section": "parts/piston_pins__section.png"
+   }
+  },
+  {
+   "id": "rods",
+   "mesh": [
+    "rod_1",
+    "rod_2",
+    "rod_3",
+    "rod_4"
+   ],
+   "name_ar": "أذرع التوصيل (البيل)",
+   "name_ar_short": "الذراع",
+   "name_en": "Connecting rods",
+   "name_en_tech": "Connecting rod",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 9,
+   "layer": 3,
+   "function": "بتنقل قوة البستم للكرنك، وبتخلي الحركة المستقيمة تبقى دورانية.",
+   "failure": "لو اتلوّت من ضربة أو كبس عالي، أو تآكل كرسيها: خبط قوي في الموتور، وفقدان ضغط زيت، وأحيانًا كسر يخرج من البلوك.",
+   "location": "جوه البلوك بين البستم والكرنك.",
+   "recognize": "ذراع معدني طويل برأس صغير فوق (للبستم) ورأس كبير تحت (للكرنك)، والرأس الكبير بيتقفل بغطا ومسامير.",
+   "view": "front",
+   "synonyms_ar": [
+    "البيل",
+    "con rod",
+    "connecting rod"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.23,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/rods__iso.png",
+    "inplace": "parts/rods__inplace.png",
+    "section": "parts/rods__section.png"
+   }
+  },
+  {
+   "id": "rod_caps",
+   "mesh": [
+    "rod_cap_1",
+    "rod_cap_2",
+    "rod_cap_3",
+    "rod_cap_4"
+   ],
+   "name_ar": "أغطية الأذرع",
+   "name_ar_short": "غطا الذراع",
+   "name_en": "Connecting rod caps",
+   "name_en_tech": "Rod cap",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 10,
+   "layer": 3,
+   "function": "بتقفل الرأس الكبير للذراع على مجره الكرنك مع السبيكة جواها.",
+   "failure": "لو مقلوبة أو مرتخية: خبط معدني قوي جدًا وسريع، وتآكل السبيكة والكرنك، وممكن الذراع يتكسر.",
+   "location": "تحت كل ذراع، ماسكة بمسمارين.",
+   "recognize": "قطعة نصف دائرية تحت الذراع، مرقّمة، ولازم ترجع على نفس الذراع بنفس الاتجاه.",
+   "view": "front",
+   "synonyms_ar": [
+    "غطا البيل",
+    "rod cap"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.168,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/rod_caps__iso.png",
+    "inplace": "parts/rod_caps__inplace.png",
+    "section": "parts/rod_caps__section.png"
+   }
+  },
+  {
+   "id": "rod_bearings",
+   "mesh": [
+    "rod_brg_u1",
+    "rod_brg_l1",
+    "rod_brg_u2",
+    "rod_brg_l2",
+    "rod_brg_u3",
+    "rod_brg_l3",
+    "rod_brg_u4",
+    "rod_brg_l4"
+   ],
+   "name_ar": "سبائك الأذرع",
+   "name_ar_short": "سبيكة الذراع",
+   "name_en": "Rod bearings",
+   "name_en_tech": "Connecting rod bearing",
+   "system": "bottom",
+   "sub": "b_pistons",
+   "order": 11,
+   "layer": 3,
+   "function": "قشرة معدنية بين الذراع والكرنك بتخليهم يلفوا على طبقة زيت من غير تلامس.",
+   "failure": "لو الزيت قل: تآكل سريع وصوت خبط إيقاعه أسرع من خبط الكراسي الرئيسية، وممكن الكرنك يتجرح.",
+   "location": "جوه الرأس الكبير لكل ذراع، بينه وبين مجره الكرنك.",
+   "recognize": "نصين قشرة رقيقة لامعة، فيهم فتحة زيت، وبيتبدلوا بمقاسات (standard / undersize).",
+   "view": "front",
+   "synonyms_ar": [
+    "سبيكة البيل",
+    "rod bearing"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0,
+     0.212,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/rod_bearings__iso.png",
+    "inplace": "parts/rod_bearings__inplace.png",
+    "section": "parts/rod_bearings__section.png"
+   }
+  },
+  {
+   "id": "flywheel",
+   "mesh": [
+    "flywheel"
+   ],
+   "name_ar": "الحدافة (الفلام)",
+   "name_ar_short": "الفلام",
+   "name_en": "Flywheel",
+   "name_en_tech": "Flywheel",
+   "system": "bottom",
+   "sub": "b_block",
+   "order": 12,
+   "layer": 0,
+   "function": "عجلة تقيلة بتخزن طاقة الدوران عشان الموتور يلف ناعم وميقفش بين الأشواط، وعليها ترس الاستارت ووش الدبرياج.",
+   "failure": "شرخ أو تآكل سطحها: رجّة في الدبرياج، صوت خبط عند بداية الحركة، وصعوبة في التعشيق. تآكل ترسها بيخلي الاستارت يزحلق ويصوّت.",
+   "location": "آخر الكرنك من ناحية الفتيس، جوه علبة الدبرياج.",
+   "recognize": "قرص معدني سميك كبير بسطح مصقول وترس مسنن على حرفه، ماسك بمسامير على الكرنك.",
+   "view": "rear",
+   "synonyms_ar": [
+    "الفلام",
+    "flywheel",
+    "حدافة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.17,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/flywheel__iso.png",
+    "inplace": "parts/flywheel__inplace.png",
+    "section": "parts/flywheel__section.png"
+   }
+  },
+  {
+   "id": "head",
+   "mesh": [
+    "head"
+   ],
+   "name_ar": "رأس المحرك (الوش)",
+   "name_ar_short": "الرأس",
+   "name_en": "Cylinder head",
+   "name_en_tech": "Cylinder head",
+   "system": "top",
+   "sub": "t_head",
+   "order": 1,
+   "layer": 1,
+   "function": "الجزء اللي فوق البلوك، فيه غرف الاحتراق والصمامات وممرات الماية والزيت وحوامل الكامات. هو اللي بيحوّل البلوك من برميل لموتور.",
+   "failure": "لو اتلوى من السخونة أو الجوان ضرب: الماية تتخلط بالزيت أو تدخل غرفة الاحتراق، دخان أبيض من الشكمان، الموتور يسخن، وفقدان ضغط وكبس.",
+   "location": "فوق البلوك على طول، تحت غطا الكامات، وفيه مشعوّش الصمامات والشماعات.",
+   "recognize": "قالب ألومنيوم عريض فوق البلوك، فيه فتحات الصمامات والشماعات، وماسك فيه مانيفولد السحب والعادم من الجنبين.",
+   "view": "front",
+   "synonyms_ar": [
+    "الوش",
+    "وش السلندر",
+    "cylinder head"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/head__iso.png",
+    "inplace": "parts/head__inplace.png",
+    "section": "parts/head__section.png"
+   }
+  },
+  {
+   "id": "head_gasket",
+   "mesh": [
+    "head_gasket",
+    "head_gasket_rings"
+   ],
+   "name_ar": "جوان الرأس (جوان الوش)",
+   "name_ar_short": "جوان الوش",
+   "name_en": "Head gasket",
+   "name_en_tech": "Cylinder head gasket",
+   "system": "top",
+   "sub": "t_head",
+   "order": 2,
+   "layer": 2,
+   "function": "شريحة معدنية مضغوطة بين البلوك والرأس بتقفل كل ممر على حدة: غرف الاحتراق، ممرات الماية، وممرات الزيت، وبتتحمل ضغط الاحتراق والحرارة.",
+   "failure": "أشهر عطل في الموتور: ضغط الكبس يهرب، الماية تدخل السلندر (دخان أبيض حلو الريحة من الشكمان)، الزيت يبقى لبنية، والموتور يسخن ويفور.",
+   "location": "مضغوط بين البلوك والرأس، مش بتشوفه غير لما الوش يتفك.",
+   "recognize": "شريحة رقيقة فضي/أسود فيها فتحات دايرية مساوية للسلندرات وممرات الماية، حرفها بيبان من بره بين البلوك والوش.",
+   "view": "top",
+   "synonyms_ar": [
+    "جوان وش السلندر",
+    "head gasket"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/head_gasket__iso.png",
+    "inplace": "parts/head_gasket__inplace.png",
+    "section": "parts/head_gasket__section.png"
+   }
+  },
+  {
+   "id": "head_bolts",
+   "mesh": [
+    "head_bolts"
+   ],
+   "name_ar": "مسامير الرأس",
+   "name_ar_short": "مسامير الوش",
+   "name_en": "Head bolts",
+   "name_en_tech": "Cylinder head bolts",
+   "system": "top",
+   "sub": "t_head",
+   "order": 3,
+   "layer": 3,
+   "function": "بتضغط الرأس على الجوان بقوة محددة ومتساوية عشان تقفل غرف الاحتراق والممرات. بعض الموتورات بتستخدم مسامير تتمطط مرة واحدة (torque-to-yield) لازم تتغير كل فك.",
+   "failure": "لو مرتخية أو مشدودة غلط: تسريب كبس وماية، صوت طقطقة، وسخونة. ولو مشدودة زيادة بتقطع الجوان أو تتكسر جوه البلوك.",
+   "location": "صفين مسامير حوالين الرأس، فوق الكامات أو جنبها.",
+   "recognize": "مسامير طويلة سميكة برأس سداسي أو Torx، عددها ٨–١٢، وبتتفك بترتيب معين (من النص للبره) وربط على مرحلتين.",
+   "view": "top",
+   "synonyms_ar": [
+    "مسامير الوش",
+    "head bolts"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/head_bolts__iso.png",
+    "inplace": "parts/head_bolts__inplace.png",
+    "section": "parts/head_bolts__section.png"
+   }
+  },
+  {
+   "id": "intake_valves",
+   "mesh": [
+    "valve_in_1a",
+    "valve_in_1b",
+    "valve_in_2a",
+    "valve_in_2b",
+    "valve_in_3a",
+    "valve_in_3b",
+    "valve_in_4a",
+    "valve_in_4b"
+   ],
+   "name_ar": "صمامات السحب (البلف)",
+   "name_ar_short": "صمام سحب",
+   "name_en": "Intake valves",
+   "name_en_tech": "Intake valve",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 4,
+   "layer": 3,
+   "function": "بتفتح عشان خليط الهوا والبنزين يدخل غرفة الاحتراق، وبتقفل قبل الكبس.",
+   "failure": "لو اتحرق أو تآكل قاعه: كبس ضعيف، رجّة، فقدان قوة، وصوت نفس بيخرج من السحب. ومع الوقت حرق صمام أو شرخ في الوش.",
+   "location": "فوق كل سلندر، في ناحية مانيفولد السحب.",
+   "recognize": "ساق معدنية رفيعة بقاع دائري مائل (٤٥° غالبًا)، أكبر شوية من صمام العادم في الموتورات الحديثة.",
+   "view": "intake",
+   "synonyms_ar": [
+    "بلف السحب",
+    "intake valve"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/intake_valves__iso.png",
+    "inplace": "parts/intake_valves__inplace.png",
+    "section": "parts/intake_valves__section.png"
+   }
+  },
+  {
+   "id": "exhaust_valves",
+   "mesh": [
+    "valve_ex_1a",
+    "valve_ex_1b",
+    "valve_ex_2a",
+    "valve_ex_2b",
+    "valve_ex_3a",
+    "valve_ex_3b",
+    "valve_ex_4a",
+    "valve_ex_4b"
+   ],
+   "name_ar": "صمامات العادم",
+   "name_ar_short": "صمام عادم",
+   "name_en": "Exhaust valves",
+   "name_en_tech": "Exhaust valve",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 5,
+   "layer": 3,
+   "function": "بتفتح عشان الغازات المحروقة تخرج، وبتتحمل أعلى حرارة في الموتور (٧٠٠–٨٠٠°س).",
+   "failure": "أكثر صمام معرّض للحرق. لو اتحرق: فقدان كبس واضح، رجّة على السلندر ده، دخان وشرارة، وقراءة خطأ ميسفاير.",
+   "location": "ناحية مانيفولد العادم من الرأس.",
+   "recognize": "صمام بساق أتخن وقاع أصغر من صمام السحب، وغالبًا لونه أغمق/أسود من حرارة العادم.",
+   "view": "exhaust",
+   "synonyms_ar": [
+    "بلف العادم",
+    "exhaust valve"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/exhaust_valves__iso.png",
+    "inplace": "parts/exhaust_valves__inplace.png",
+    "section": "parts/exhaust_valves__section.png"
+   }
+  },
+  {
+   "id": "valve_springs",
+   "mesh": [
+    "spring_in_1a",
+    "spring_in_1b",
+    "spring_ex_1a",
+    "spring_ex_1b",
+    "spring_in_2a",
+    "spring_in_2b",
+    "spring_ex_2a",
+    "spring_ex_2b",
+    "spring_in_3a",
+    "spring_in_3b",
+    "spring_ex_3a",
+    "spring_ex_3b",
+    "spring_in_4a",
+    "spring_in_4b",
+    "spring_ex_4a",
+    "spring_ex_4b"
+   ],
+   "name_ar": "سوست الصمامات",
+   "name_ar_short": "سوست الصمام",
+   "name_en": "Valve springs",
+   "name_en_tech": "Valve spring",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 6,
+   "layer": 3,
+   "function": "بترجع الصمام يقفل بسرعة وبقوة بعد ما الكامة ترفعه، وبتحافظ على تلامس الصمام مع قاعدته في كل لفة.",
+   "failure": "لو ضعفت (بسبب السخونة والاستخدام): الموتور يفقد كبس على سرعات عالية، رجّة واشتعال متأخر، وأحيانًا صوت تك.",
+   "location": "حوالين ساق كل صمام، محصورة بين الرأس والريتينر.",
+   "recognize": "سوستة ملفوفة معدنية واضحة حوالين ساق الصمام، عددها بعدد الصمامات، وبتنضغط بمكبس سوست.",
+   "view": "front",
+   "synonyms_ar": [
+    "سوستة الصمام",
+    "valve spring"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/valve_springs__iso.png",
+    "inplace": "parts/valve_springs__inplace.png",
+    "section": "parts/valve_springs__section.png"
+   }
+  },
+  {
+   "id": "retainers",
+   "mesh": [
+    "retainer_in_1a",
+    "retainer_in_1b",
+    "retainer_ex_1a",
+    "retainer_ex_1b",
+    "retainer_in_2a",
+    "retainer_in_2b",
+    "retainer_ex_2a",
+    "retainer_ex_2b",
+    "retainer_in_3a",
+    "retainer_in_3b",
+    "retainer_ex_3a",
+    "retainer_ex_3b",
+    "retainer_in_4a",
+    "retainer_in_4b",
+    "retainer_ex_4a",
+    "retainer_ex_4b"
+   ],
+   "name_ar": "أقفال الصمام (ريتينر)",
+   "name_ar_short": "أقفال الصمام",
+   "name_en": "Valve retainers",
+   "name_en_tech": "Valve spring retainer",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 7,
+   "layer": 3,
+   "function": "بيمسك السوستة من فوق على ساق الصمام، وبيفضل الصمام مربوط بالسوستة عشان يقفل لوحده.",
+   "failure": "لو اتكسر أو القفل (الكوليت) طار: الصمام يسقط في السلندر ويضرب البستم والرأس — عطل كارثي.",
+   "location": "فوق السوستة على ساق كل صمام.",
+   "recognize": "قطعة دائرية صغيرة فوق السوستة، وفيها شقين بيقفلوا فيهم حاجتين معدنيين صغيرين (الكوليت).",
+   "view": "top",
+   "synonyms_ar": [
+    "ريتينر",
+    "valve retainer"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/retainers__iso.png",
+    "inplace": "parts/retainers__inplace.png",
+    "section": "parts/retainers__section.png"
+   }
+  },
+  {
+   "id": "tappets",
+   "mesh": [
+    "tappet_in_1a",
+    "tappet_in_1b",
+    "tappet_ex_1a",
+    "tappet_ex_1b",
+    "tappet_in_2a",
+    "tappet_in_2b",
+    "tappet_ex_2a",
+    "tappet_ex_2b",
+    "tappet_in_3a",
+    "tappet_in_3b",
+    "tappet_ex_3a",
+    "tappet_ex_3b",
+    "tappet_in_4a",
+    "tappet_in_4b",
+    "tappet_ex_4a",
+    "tappet_ex_4b"
+   ],
+   "name_ar": "التاكيهات (البكابكيت)",
+   "name_ar_short": "تاكيهات",
+   "name_en": "Tappets (buckets)",
+   "name_en_tech": "Bucket tappet",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 8,
+   "layer": 3,
+   "function": "قطعة بين الكامة والصمام بتنقل دفع الكامة للصمام، وفي الموتورات الحديثة هي اللي بتحدد خلوص الصمام (أو بتحتوي على بستم هيدروليكي بيظبط الخلوص لوحده).",
+   "failure": "صوت تك تك معدني واضح وبيزيد مع البرودة، فقدان بسيط في القوة، وتآكل سطح التاكيه لو الزيت مهمل.",
+   "location": "فوق كل صمام مباشرة، تحت الكامة.",
+   "recognize": "قدّيش/كوباية معدنية صغيرة دائرية فوق الصمام، عددها بعدد الصمامات (١٦ في موتور رباعي الأسطوانات DOHC).",
+   "view": "front",
+   "synonyms_ar": [
+    "بكابكيت",
+    "tappet",
+    "bucket"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/tappets__iso.png",
+    "inplace": "parts/tappets__inplace.png",
+    "section": "parts/tappets__section.png"
+   }
+  },
+  {
+   "id": "intake_cam",
+   "mesh": [
+    "cam_in"
+   ],
+   "name_ar": "عمود كامة السحب",
+   "name_ar_short": "كامة السحب",
+   "name_en": "Intake camshaft",
+   "name_en_tech": "Intake camshaft",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 9,
+   "layer": 1,
+   "function": "عمود بيه كامات (نتوءات) بتدوس على التاكيهات عشان تفتح صمامات السحب في التوقيت الصح، ونصف سرعة الكرنك.",
+   "failure": "تآكل الكامة أو تلف حاملها: الموتور يشتغل خشن، فقدان قوة، صوت تك تك من فوق، وقراءة خطأ في كام سينسور.",
+   "location": "فوق الرأس في النص، موازي لعمود كامة العادم، ومتحرك بسير/جنزير التوقيت.",
+   "recognize": "عمود طويل بيه نتوءات بيضاوية على مسافات متساوية، مركّب فوق الصمامات، وفي آخره ترس أو عجلة مسننة.",
+   "view": "top",
+   "synonyms_ar": [
+    "كامة السحب",
+    "intake cam"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/intake_cam__iso.png",
+    "inplace": "parts/intake_cam__inplace.png",
+    "section": "parts/intake_cam__section.png"
+   }
+  },
+  {
+   "id": "exhaust_cam",
+   "mesh": [
+    "cam_ex"
+   ],
+   "name_ar": "عمود كامة العادم",
+   "name_ar_short": "كامة العادم",
+   "name_en": "Exhaust camshaft",
+   "name_en_tech": "Exhaust camshaft",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 10,
+   "layer": 1,
+   "function": "نفس فكرة كامة السحب لكن بتفتح صمامات العادم بعد الاحتراق عشان الغازات تخرج. في موتور DOHC فيه كامة لكل ناحية.",
+   "failure": "نفس أعراض كامة السحب: خشن، فقدان قوة، أخطاء توقيت، وسخونة لو العادم مش بيتفتح صح.",
+   "location": "فوق الرأس جنب كامة السحب.",
+   "recognize": "عمود تاني موازي للأول بنفس الشكل؛ الفرق بينهم في شكل الكامات وترتيبها، وبيتعرف من مكان مانيفولد العادم.",
+   "view": "top",
+   "synonyms_ar": [
+    "كامة العادم",
+    "exhaust cam"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/exhaust_cam__iso.png",
+    "inplace": "parts/exhaust_cam__inplace.png",
+    "section": "parts/exhaust_cam__section.png"
+   }
+  },
+  {
+   "id": "cam_caps",
+   "mesh": [
+    "cam_cap_in_1",
+    "cam_cap_in_2",
+    "cam_cap_in_3",
+    "cam_cap_in_4",
+    "cam_cap_ex_1",
+    "cam_cap_ex_2",
+    "cam_cap_ex_3",
+    "cam_cap_ex_4"
+   ],
+   "name_ar": "حوامل الكامات (كراسي الكامة)",
+   "name_ar_short": "حوامل الكامة",
+   "name_en": "Camshaft caps",
+   "name_en_tech": "Camshaft bearing caps",
+   "system": "top",
+   "sub": "t_valves",
+   "order": 11,
+   "layer": 1,
+   "function": "بتقفل عمود الكامة في مكانه وبتخلي الزيت يمر بينها وبين العمود كطبقة تزييت (كرسي تحميل).",
+   "failure": "لو اتشدت غلط أو الزيت قل: تآكل الكرسي، صوت ونة/طقطقة من فوق، وتآكل الكامة نفسها.",
+   "location": "صف من القطع فوق الكامات، كل واحدة ماسكة بقفلين.",
+   "recognize": "قطع معدنية صغيرة مستطيلة فوق عمود الكامة، مرقّمة (عادة ١–٥ أو E/I) ولازم ترجع في نفس مكانها بالترتيب.",
+   "view": "top",
+   "synonyms_ar": [
+    "كراسي الكامة",
+    "cam caps"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/cam_caps__iso.png",
+    "inplace": "parts/cam_caps__inplace.png",
+    "section": "parts/cam_caps__section.png"
+   }
+  },
+  {
+   "id": "timing_chain",
+   "mesh": [
+    "chain"
+   ],
+   "name_ar": "جنزير التوقيت",
+   "name_ar_short": "جنزير التوقيت",
+   "name_en": "Timing chain",
+   "name_en_tech": "Timing chain",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 12,
+   "layer": 1,
+   "function": "بيربط الكرنك بالكامات بنسبة ٢:١ بالظبط، فالكامات تلف نص لفة في كل لفة كرنك ويفتح كل صمام في وقته. لو اختلف التوقيت الموتور مش هيشتغل صح.",
+   "failure": "الجنزير بيتمطط مع العمر: صوت سلسلة (خشخشة) في الكاتينة عند البرد، توقيت متأخر، خطأ cam/crank correlation، وفي الحالة الوحشية الجنزير يقطع فيضرب الصمامات في البساتم.",
+   "location": "في مقدمة الموتور تحت غطا التوقيت، على ترس الكرنك وتروس الكامات.",
+   "recognize": "جنزير معدني سميك على شكل حلقة مسننة، بيلف على ٣ تروس على الأقل، وفيه شداد وقضيب توجيه.",
+   "view": "front",
+   "synonyms_ar": [
+    "جنزير الكاتينة",
+    "timing chain"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.16,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/timing_chain__iso.png",
+    "inplace": "parts/timing_chain__inplace.png",
+    "section": "parts/timing_chain__section.png"
+   }
+  },
+  {
+   "id": "cam_sprockets",
+   "mesh": [
+    "cam_sprocket_in",
+    "cam_sprocket_ex"
+   ],
+   "name_ar": "تروس الكامات",
+   "name_ar_short": "تروس الكامة",
+   "name_en": "Camshaft sprockets",
+   "name_en_tech": "Camshaft timing sprocket",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 13,
+   "layer": 1,
+   "function": "بتنقل الحركة من الجنزير للكامات، ونسبتهم للكرنك ٢:١. عليها علامات توقيت لازم تتطابق مع الكرنك.",
+   "failure": "لو العلامات مش متطابقة بعد شغل: الموتور يدور وميشتغلش أو يشتغل خشن ويضرب صمامات. تآكل سنان الترس بيسبب قفزة في التوقيت.",
+   "location": "في مقدمة الرأس، على طرف كل كامة.",
+   "recognize": "ترسين مسننين بنفس القطر تقريبًا فوق بعض، فيهما علامة أو نقطة توقيت، ومربوطين بمسامير على الكامة.",
+   "view": "front",
+   "synonyms_ar": [
+    "تروس الكامة",
+    "cam sprocket"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.16,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/cam_sprockets__iso.png",
+    "inplace": "parts/cam_sprockets__inplace.png",
+    "section": "parts/cam_sprockets__section.png"
+   }
+  },
+  {
+   "id": "crank_sprocket",
+   "mesh": [
+    "crank_sprocket"
+   ],
+   "name_ar": "ترس الكرنك",
+   "name_ar_short": "ترس الكرنك",
+   "name_en": "Crankshaft sprocket",
+   "name_en_tech": "Crankshaft timing sprocket",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 14,
+   "layer": 1,
+   "function": "بياخد الحركة من الكرنك للجنزير، وهو المرجع اللي عليه علامة التوقيت الأساسية للموتور.",
+   "failure": "تآكل سنانه أو انزلاقه بيزحزح التوقيت كله، ومعاه أخطاء كام/كرنك وصوت خشخشة.",
+   "location": "في مقدمة الكرنك، تحت ترس الكامات، ورا بكرة الكرنك.",
+   "recognize": "ترس صغير مسنن على طرف الكرنك، أصغر من تروس الكامات، وعليه علامة/نقطة.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الكرنك",
+    "crank sprocket"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.16,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/crank_sprocket__iso.png",
+    "inplace": "parts/crank_sprocket__inplace.png",
+    "section": "parts/crank_sprocket__section.png"
+   }
+  },
+  {
+   "id": "chain_tensioner",
+   "mesh": [
+    "tensioner_arm",
+    "tensioner_body",
+    "tensioner_bolts"
+   ],
+   "name_ar": "شداد الجنزير",
+   "name_ar_short": "شداد الجنزير",
+   "name_en": "Chain tensioner",
+   "name_en_tech": "Timing chain tensioner",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 15,
+   "layer": 1,
+   "function": "بيشد الجنزير هيدروليكيًا (بزيت الموتور) أو بسوستة عشان يفضل مشدود ومفيش لعب أو قفزة في التوقيت.",
+   "failure": "من أشهر أعطال التوقيت: أول ما يضعف تسمع خشخشة قوية عند بداية الدوارة (خاصة بارد)، وساعات الجنزير يقفز سنة ويفقد الموتور توقيته.",
+   "location": "جنب الجنزير في مقدمة الموتور، غالبًا على ناحية الرأس أو البلوك.",
+   "recognize": "أسطوانة صغيرة معدنية بتبص على الجنزير، فيها مكبس وياي، ومربوطة بمسامير في البلوك/الرأس.",
+   "view": "front",
+   "synonyms_ar": [
+    "شداد الكاتينة",
+    "chain tensioner"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.16,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/chain_tensioner__iso.png",
+    "inplace": "parts/chain_tensioner__inplace.png",
+    "section": "parts/chain_tensioner__section.png"
+   }
+  },
+  {
+   "id": "chain_guide",
+   "mesh": [
+    "chain_guide"
+   ],
+   "name_ar": "دليل الجنزير",
+   "name_ar_short": "دليل الجنزير",
+   "name_en": "Chain guide",
+   "name_en_tech": "Timing chain guide",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 16,
+   "layer": 1,
+   "function": "بيمشي الجنزير على مسار ثابت ويمنع اهتزازه وخبطه في جسم الموتور.",
+   "failure": "لو اتآكل أو اتكسر: خشخشة وصوت خبط، وساعات قطع الجنزير.",
+   "location": "على طول الجنزير من الناحية التانية للشداد.",
+   "recognize": "قضيب طويل منحني بلاستيك/معدن عليه سطح أملس، ماشي بمحاذاة الجنزير.",
+   "view": "front",
+   "synonyms_ar": [
+    "دليل الكاتينة",
+    "chain guide"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.16,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/chain_guide__iso.png",
+    "inplace": "parts/chain_guide__inplace.png",
+    "section": "parts/chain_guide__section.png"
+   }
+  },
+  {
+   "id": "timing_cover",
+   "mesh": [
+    "timing_cover",
+    "timing_cover_bolts",
+    "front_seal"
+   ],
+   "name_ar": "غطا التوقيت (الكاتينة)",
+   "name_ar_short": "غطا التوقيت",
+   "name_en": "Timing cover",
+   "name_en_tech": "Timing case cover",
+   "system": "top",
+   "sub": "t_timing",
+   "order": 17,
+   "layer": 0,
+   "function": "بيقفل الجنزير والتروس ويحفظ زيتهم جوه، ومعه سيل (أويل سيل) على الكرنك.",
+   "failure": "تسريب زيت من السيل أو من جوان الغطا: زيت على مقدمة الموتور، ووصول زيت للجنزير بيقل، وصوت خشخشة.",
+   "location": "مقدمة الموتور، غطا معدني أو بلاستيك كبير على شكل حرف D.",
+   "recognize": "غطا كبير في وش الموتور من قدام، ماسك بمسمارين لأربعة وعشرين مسمار، وبيبان وراه الجنزير لما يتفك.",
+   "view": "front",
+   "synonyms_ar": [
+    "غطا الكاتينة",
+    "timing cover"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.23,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/timing_cover__iso.png",
+    "inplace": "parts/timing_cover__inplace.png",
+    "section": "parts/timing_cover__section.png"
+   }
+  },
+  {
+   "id": "valve_cover",
+   "mesh": [
+    "valve_cover",
+    "valve_cover_bolts"
+   ],
+   "name_ar": "غطاء الكامات (غطا التاكيهات)",
+   "name_ar_short": "غطاء الكامات",
+   "name_en": "Valve cover",
+   "name_en_tech": "Cam cover",
+   "system": "top",
+   "sub": "t_head",
+   "order": 18,
+   "layer": 0,
+   "function": "يقفل أعلى الرأس فيفضل الزيت اللي بيرش على الكامات جوه، ومعه جوان كاوتش حوالين الحرف بيمنع التسريب. الكويلات وغطا الزيت مركبين عليه.",
+   "failure": "الجوان بيقسي مع السنين ويبدأ يرش زيت على جنب الموتور وريحة زيت محروق. لو اتكسر أو اتشرخ بيسيح زيت على العادم ويطلع دخان أبيض من الكبوت.",
+   "location": "الغطا اللي فوق خالص في الموتور، وشايل عليه صف الكويلات وغطا تعبئة الزيت.",
+   "recognize": "أعرض حاجة فوق الموتور، غالبًا بلاستيك أسود أو فضي، ماسكها ٨–١٢ مسمار من الأطراف، وتحتها على طول الكامات.",
+   "view": "top",
+   "synonyms_ar": [
+    "غطا التاكيهات",
+    "غطا الكام شافت",
+    "rocker cover"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/valve_cover__iso.png",
+    "inplace": "parts/valve_cover__inplace.png",
+    "section": "parts/valve_cover__section.png"
+   }
+  },
+  {
+   "id": "throttle_body",
+   "mesh": [
+    "throttle_body",
+    "throttle_plate",
+    "throttle_motor"
+   ],
+   "name_ar": "جسم الخانق (البوابة)",
+   "name_ar_short": "الخانق",
+   "name_en": "Throttle body",
+   "name_en_tech": "Throttle body",
+   "system": "air_fuel",
+   "sub": "air_all",
+   "order": 1,
+   "layer": 0,
+   "function": "بينظّم كمية الهوا الداخلة للموتور عن طريق بوابة بتتفتح بدعسة البنزين، أو بموتور كهربائي في الموتورات الحديثة.",
+   "failure": "اتساخ البوابة بيسبب رالنتي غير ثابت وتفتفة وضعف استجابة الدعسة. لو الموتور الكهربائي باظ: الموتور يدخل وضع الطوارئ ويلف على ١٥٠٠ لفة بس.",
+   "location": "في مقدمة مانيفولد السحب، متوصل بفلتر الهوا من ناحية وبالمانيفولد من ناحية.",
+   "recognize": "قطعة معدنية/بلاستيك فيها بوابة دائرية بتتفتح، عليها موصل كهربائي وخراطيم ماية في بعض الموتورات.",
+   "view": "front",
+   "synonyms_ar": [
+    "البوابة",
+    "throttle body"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.095,
+     0,
+     0.2
+    ]
+   },
+   "images": {
+    "iso": "parts/throttle_body__iso.png",
+    "inplace": "parts/throttle_body__inplace.png",
+    "section": "parts/throttle_body__section.png"
+   }
+  },
+  {
+   "id": "intake_manifold",
+   "mesh": [
+    "intake_manifold"
+   ],
+   "name_ar": "مانيفولد السحب",
+   "name_ar_short": "مانيفولد السحب",
+   "name_en": "Intake manifold",
+   "name_en_tech": "Intake manifold",
+   "system": "air_fuel",
+   "sub": "air_all",
+   "order": 2,
+   "layer": 0,
+   "function": "بيوزّع الهوا، أو خليط الهوا والوقود، بالتساوي على كل الأسطوانات.",
+   "failure": "شرخ أو جوان ضارب: هوا زيادة بيدخل بعد الخانق، فتبقى فيه رالنتي عالية أو متقطعة، وقراءة Lean من حساس الأكسجين.",
+   "location": "فوق البلوك على ناحية السحب، بين الخانق والرأس.",
+   "recognize": "قطعة بلاستيك/ألومنيوم بشكل أنبوبة رئيسية بتتفرع لأنابيب بعدد الأسطوانات، ومتركبة على الرأس بجوان.",
+   "view": "intake",
+   "synonyms_ar": [
+    "مانيفولد الهوا",
+    "intake manifold"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "images": {
+    "iso": "parts/intake_manifold__iso.png",
+    "inplace": "parts/intake_manifold__inplace.png",
+    "section": "parts/intake_manifold__section.png"
+   }
+  },
+  {
+   "id": "fuel_rail",
+   "mesh": [
+    "fuel_rail"
+   ],
+   "name_ar": "قضيب الوقود",
+   "name_ar_short": "قضيب الوقود",
+   "name_en": "Fuel rail",
+   "name_en_tech": "Fuel rail",
+   "system": "air_fuel",
+   "sub": "air_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بيوزّع البنزين المضغوط على البخاخات بضغط ثابت.",
+   "failure": "تسريب من الجوان أو من صمام الضغط: ريحة بنزين قوية، صعوبة بدء، واستهلاك أعلى. تسريب على العادم خطر حريق.",
+   "location": "فوق الرأس أو المانيفولد، متوصل بالبخاخات.",
+   "recognize": "أنبوبة معدنية رفيعة ماشية بالعرض فوق الموتور، داخلة فيها البخاخات، وفيها وصلة ضغط ووصلة رجوع في بعض الأنواع.",
+   "view": "top",
+   "synonyms_ar": [
+    "قضيب البنزين",
+    "fuel rail"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.0778,
+     0.2545
+    ]
+   },
+   "images": {
+    "iso": "parts/fuel_rail__iso.png",
+    "inplace": "parts/fuel_rail__inplace.png",
+    "section": "parts/fuel_rail__section.png"
+   }
+  },
+  {
+   "id": "injectors",
+   "mesh": [
+    "injector_1",
+    "injector_2",
+    "injector_3",
+    "injector_4"
+   ],
+   "name_ar": "البخاخات (الرشاشات)",
+   "name_ar_short": "البخاخ",
+   "name_en": "Fuel injectors",
+   "name_en_tech": "Fuel injector",
+   "system": "air_fuel",
+   "sub": "air_all",
+   "order": 4,
+   "layer": 1,
+   "function": "بترش بنزين ذري في ممر السحب أو مباشرة في السلندر بكمية وتوقيت محسوبين من كمبيوتر الموتور.",
+   "failure": "انسداد أو تلف ملفها: ميسفاير على سلندر معين، رجّة على الرالنتي، استهلاك بنزين أعلى، وريحة بنزين في العادم.",
+   "location": "مركبة على قضيب الوقود وداخلة في مانيفولد السحب أو الرأس.",
+   "recognize": "قطعة صغيرة أسطوانية بفيشة كهربائية من فوق وطرف رشاش من تحت، عددها بعدد الأسطوانات.",
+   "view": "top",
+   "synonyms_ar": [
+    "الرشاشات",
+    "injector"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.0369,
+     0.2258
+    ]
+   },
+   "images": {
+    "iso": "parts/injectors__iso.png",
+    "inplace": "parts/injectors__inplace.png",
+    "section": "parts/injectors__section.png"
+   }
+  },
+  {
+   "id": "exhaust_manifold",
+   "mesh": [
+    "exhaust_manifold"
+   ],
+   "name_ar": "مانيفولد العادم",
+   "name_ar_short": "مانيفولد العادم",
+   "name_en": "Exhaust manifold",
+   "name_en_tech": "Exhaust manifold",
+   "system": "exhaust",
+   "sub": "exhaust_all",
+   "order": 1,
+   "layer": 0,
+   "function": "بيجمع غازات الاحتراق من كل الأسطوانات ويطلعها للشكمان والكاتاليزر.",
+   "failure": "شرخ، وهو شائع في الحديد الزهر: صوت نفخ أو طقطقة عند البرد، ريحة عادم في الكبوت، وتسريب يخلي الحساسات تقرا غلط.",
+   "location": "جنب الرأس على ناحية العادم، وراه الشكمان.",
+   "recognize": "ماسورة حديد تقيلة بتتجمع من فتحات بعدد الأسطوانات في ماسورة واحدة، وغالبًا مغطاة بغطا عازل حراري معدني.",
+   "view": "exhaust",
+   "synonyms_ar": [
+    "مانيفولد الشكمان",
+    "exhaust manifold"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     -0.2
+    ]
+   },
+   "images": {
+    "iso": "parts/exhaust_manifold__iso.png",
+    "inplace": "parts/exhaust_manifold__inplace.png",
+    "section": "parts/exhaust_manifold__section.png"
+   }
+  },
+  {
+   "id": "cat",
+   "mesh": [
+    "cat"
+   ],
+   "name_ar": "الكاتاليزر (علبة البيئة)",
+   "name_ar_short": "الكاتاليزر",
+   "name_en": "Catalytic converter",
+   "name_en_tech": "Catalytic converter",
+   "system": "exhaust",
+   "sub": "exhaust_all",
+   "order": 2,
+   "layer": 0,
+   "function": "بيحوّل الغازات السامة، أول أكسيد الكربون والهيدروكربونات وأكاسيد النيتروجين، لماية وثاني أكسيد كربون ونيتروجين بتفاعل على سطح معدن نبيل.",
+   "failure": "انسداد ناتج من حرق زيت أو خليط غني: فقدان قوة واضح، سخونة، وقراءة خطأ P0420. الخبط من تحت ممكن يكسر الخلايا جواه ويخلي صوت خشخشة.",
+   "location": "في وسط الشكمان، تحت الموتور تقريبًا، بين مانيفولد العادم وعلبة الصوت.",
+   "recognize": "علبة معدنية سميكة أسطوانية أو بيضاوية في الشكمان، وفيها حساس أكسجين قبلها وبعدها.",
+   "view": "exhaust",
+   "synonyms_ar": [
+    "علبة البيئة",
+    "catalytic converter",
+    "كاتالست"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     -0.12,
+     -0.2
+    ]
+   },
+   "images": {
+    "iso": "parts/cat__iso.png",
+    "inplace": "parts/cat__inplace.png",
+    "section": "parts/cat__section.png"
+   }
+  },
+  {
+   "id": "o2_sensor",
+   "mesh": [
+    "o2_sensor"
+   ],
+   "name_ar": "حساس الأكسجين (لامبدا)",
+   "name_ar_short": "حساس الأكسجين",
+   "name_en": "Oxygen sensor",
+   "name_en_tech": "O2 lambda sensor",
+   "system": "exhaust",
+   "sub": "exhaust_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بيقيس نسبة الأكسجين في العادم، والكمبيوتر بيستخدم القراءة عشان يظبط كمية البنزين.",
+   "failure": "بطء أو تلف: استهلاك بنزين أعلى، رالنتي غير مستقر، لمبة الموتور، وقراءات خاطئة تخلي الكاتاليزر يتلف.",
+   "location": "واحد قبل الكاتاليزر وواحد بعده في الشكمان.",
+   "recognize": "حساس صغير بمسمار سداسي وسلك بيخرج منه، مركّب في ماسورة العادم، وغالبًا لونه أزرق أو أسود.",
+   "view": "exhaust",
+   "synonyms_ar": [
+    "حساس الشكمان",
+    "لامبدا",
+    "O2 sensor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.024,
+     -0.266
+    ]
+   },
+   "images": {
+    "iso": "parts/o2_sensor__iso.png",
+    "inplace": "parts/o2_sensor__inplace.png",
+    "section": "parts/o2_sensor__section.png"
+   }
+  },
+  {
+   "id": "spark_plugs",
+   "mesh": [
+    "plug_1_m",
+    "plug_1_c",
+    "plug_2_m",
+    "plug_2_c",
+    "plug_3_m",
+    "plug_3_c",
+    "plug_4_m",
+    "plug_4_c"
+   ],
+   "name_ar": "شمعات الإشعال (البوجيهات)",
+   "name_ar_short": "البوجيهات",
+   "name_en": "Spark plugs",
+   "name_en_tech": "Spark plug",
+   "system": "electrical",
+   "sub": "e_ignition",
+   "order": 1,
+   "layer": 3,
+   "function": "بتولّع خليط الهوا والبنزين بشرارة كهربائية في نهاية شوط الكبس.",
+   "failure": "تآكل القطب أو اتساخه بالكربون: بدء صعب، ميسفاير، استهلاك بنزين أعلى، ورجّة على السرعات. البوجيه اللي لونه زيتي معناه حرق زيت.",
+   "location": "فوق الرأس، في نص كل غرفة احتراق، وتحت الكويل.",
+   "recognize": "شمعة معدنية صغيرة بطرف خزفي أبيض من فوق وقطب معدني من تحت، بتتفك بمفتاح بوجيهات.",
+   "view": "top",
+   "synonyms_ar": [
+    "البوجيهات",
+    "بوجيه",
+    "spark plug"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0,
+     0.27,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/spark_plugs__iso.png",
+    "inplace": "parts/spark_plugs__inplace.png",
+    "section": "parts/spark_plugs__section.png"
+   }
+  },
+  {
+   "id": "ignition_coils",
+   "mesh": [
+    "coil_1",
+    "coil_1_b",
+    "coil_2",
+    "coil_2_b",
+    "coil_3",
+    "coil_3_b",
+    "coil_4",
+    "coil_4_b"
+   ],
+   "name_ar": "كويلات الإشعال (البوبينا)",
+   "name_ar_short": "الكويلات",
+   "name_en": "Ignition coils",
+   "name_en_tech": "Ignition coil",
+   "system": "electrical",
+   "sub": "e_ignition",
+   "order": 2,
+   "layer": 0,
+   "function": "بيرفعوا كهربا البطارية ١٢ فولت لعشرات الآلاف من الفولت اللي الشمعة محتاجاها للشرارة.",
+   "failure": "كويل بايظ = سلندر مش بيحرق: رجّة واضحة، فقدان قوة، ولمبة الموتور بتنوّر أو بتبرق. أشهر كود: P0301 وأخواته.",
+   "location": "صف فوق غطا الكامات، كل كويل راكب فوق شمعته مباشرة في أغلب الموتورات الحديثة.",
+   "recognize": "قطعة سوداء أسطوانية/مستطيلة بفيشة كهربائية، عددها بعدد الأسطوانات، وماسكة بمسمار واحد.",
+   "view": "top",
+   "synonyms_ar": [
+    "البوبينا",
+    "coil pack",
+    "ignition coil"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.25,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/ignition_coils__iso.png",
+    "inplace": "parts/ignition_coils__inplace.png",
+    "section": "parts/ignition_coils__section.png"
+   }
+  },
+  {
+   "id": "starter",
+   "mesh": [
+    "starter_motor",
+    "starter_nose",
+    "starter_pinion",
+    "starter_solenoid"
+   ],
+   "name_ar": "مارش التدوير (السلف)",
+   "name_ar_short": "المارش",
+   "name_en": "Starter motor",
+   "name_en_tech": "Starter motor",
+   "system": "electrical",
+   "sub": "e_power",
+   "order": 3,
+   "layer": 0,
+   "function": "بيلف الموتور أول ما تدوّر المفتاح عن طريق ترس صغير بيتعشق في ترس الفلام.",
+   "failure": "لو باظ: صوت تك من ناحية المارش ومفيش دوران، أو المارش بيلف من غير ما يعشق. بطارية ضعيفة بتعمل نفس الأعراض.",
+   "location": "مركّب على جنب الفتيس/البلوك، جنب الفلام.",
+   "recognize": "أسطوانة معدنية كبيرة بموتور جواها، عليها كابل تقيل من البطارية وسلك إشارة رفيع من الكونتاكت.",
+   "view": "rear",
+   "synonyms_ar": [
+    "السلف",
+    "المارش",
+    "starter"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.16
+    ]
+   },
+   "images": {
+    "iso": "parts/starter__iso.png",
+    "inplace": "parts/starter__inplace.png",
+    "section": "parts/starter__section.png"
+   }
+  },
+  {
+   "id": "alternator",
+   "mesh": [
+    "alt_housing",
+    "alt_stator",
+    "alt_back",
+    "alt_pulley"
+   ],
+   "name_ar": "الدينامو (المولّد)",
+   "name_ar_short": "الدينامو",
+   "name_en": "Alternator",
+   "name_en_tech": "Alternator",
+   "system": "electrical",
+   "sub": "e_power",
+   "order": 4,
+   "layer": 0,
+   "function": "بيولّد الكهربا للموتور والبطارية وهو شغال، وبيشحن البطارية، وبيتحرك بسير من الكرنك.",
+   "failure": "لو باظ: البطارية مش بتتشحن، لمبة البطارية بتنوّر، الأنوار بتضعف، والعربية ممكن تقف وهي ماشية. صوت صرير من السير أو ونة من الرولمان.",
+   "location": "على جنب الموتور، متوصل بسير الملحقات، وبيه كابل تقيل رايح للبطارية.",
+   "recognize": "قطعة معدنية أسطوانية بفتحات تهوية، عليها بكرة بسير، وموصل كهربائي سميك (B+) ورَفيع (إشارة).",
+   "view": "front",
+   "synonyms_ar": [
+    "الدينامو",
+    "المولد",
+    "alternator"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.18
+    ]
+   },
+   "images": {
+    "iso": "parts/alternator__iso.png",
+    "inplace": "parts/alternator__inplace.png",
+    "section": "parts/alternator__section.png"
+   }
+  },
+  {
+   "id": "crank_sensor",
+   "mesh": [
+    "crank_sensor",
+    "crank_sensor_b"
+   ],
+   "name_ar": "حساس الكرنك",
+   "name_ar_short": "حساس الكرنك",
+   "name_en": "Crankshaft position sensor",
+   "name_en_tech": "CKP sensor",
+   "system": "electrical",
+   "sub": "e_sensors",
+   "order": 5,
+   "layer": 0,
+   "function": "بيقيس سرعة ووضع الكرنك عشان الكمبيوتر يعرف كل بستم في أنهي شوط ويحدد توقيت الشرارة والحقن.",
+   "failure": "أشهر حساس بيوقف العربية: الموتور يدور وميشتغلش، أو يقف فجأة وهو ماشي، أو ميسفاير. كود P0335.",
+   "location": "على البلوك جنب بكرة الكرنك أو جنب الفلام، بيقرا من ترس/عجلة سنان.",
+   "recognize": "حساس أسطواني صغير بفيشة وسلك، مزحلق في فتحة على البلوك، وبيمسح على ترس الفلام.",
+   "view": "rear",
+   "synonyms_ar": [
+    "حساس الكرنك",
+    "CKP",
+    "crank sensor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.11
+    ]
+   },
+   "images": {
+    "iso": "parts/crank_sensor__iso.png",
+    "inplace": "parts/crank_sensor__inplace.png",
+    "section": "parts/crank_sensor__section.png"
+   }
+  },
+  {
+   "id": "cam_sensor",
+   "mesh": [
+    "cam_sensor",
+    "cam_sensor_b"
+   ],
+   "name_ar": "حساس الكامة",
+   "name_ar_short": "حساس الكامة",
+   "name_en": "Camshaft position sensor",
+   "name_en_tech": "CMP sensor",
+   "system": "electrical",
+   "sub": "e_sensors",
+   "order": 6,
+   "layer": 0,
+   "function": "بيقول للكمبيوتر الكامة على أنهي وضع، وده اللي بيخلي الحقن والشرارة يتحددوا على السلندر الصح (توقيت تسلسلي).",
+   "failure": "بدء متأخر، ميسفاير، فقدان قوة، وأحيانًا الموتور يشتغل بعد لف طويل. كود P0340.",
+   "location": "على غطا الكامات أو الرأس، جنب ترس/عجلة الكامة.",
+   "recognize": "حساس صغير بفيشة، مركّب فوق الكامة أو جنب ترسها، بيقرا من عجلة مستهدفة.",
+   "view": "rear",
+   "synonyms_ar": [
+    "حساس الكامة",
+    "CMP",
+    "cam sensor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.205,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/cam_sensor__iso.png",
+    "inplace": "parts/cam_sensor__inplace.png",
+    "section": "parts/cam_sensor__section.png"
+   }
+  },
+  {
+   "id": "knock_sensor",
+   "mesh": [
+    "knock_sensor",
+    "knock_sensor_b"
+   ],
+   "name_ar": "حساس الخبط (التصقيف)",
+   "name_ar_short": "حساس الخبط",
+   "name_en": "Knock sensor",
+   "name_en_tech": "Knock sensor",
+   "system": "electrical",
+   "sub": "e_sensors",
+   "order": 7,
+   "layer": 0,
+   "function": "بيسمع صوت التصقيف (detonation) في البلوك، والكمبيوتر بيأخر التوقيت عشان يحمي الموتور.",
+   "failure": "لو باظ: الموتور يبقى عرضة للتصقيف، وفقدان قوة، وكود P0325. لو قرا غلط ممكن يأخر التوقيت دايمًا فتضعف القوة.",
+   "location": "على جنب البلوك من بره، في نص ارتفاعه تقريبًا، ماسك بمسمار واحد.",
+   "recognize": "قرص معدني صغير بمسمار في النص وموصل كهربائي، ملزوق على جسم البلوك.",
+   "view": "intake",
+   "synonyms_ar": [
+    "حساس التصقيف",
+    "knock sensor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.12
+    ]
+   },
+   "images": {
+    "iso": "parts/knock_sensor__iso.png",
+    "inplace": "parts/knock_sensor__inplace.png",
+    "section": "parts/knock_sensor__section.png"
+   }
+  },
+  {
+   "id": "oil_pan",
+   "mesh": [
+    "oil_pan",
+    "oil_pan_bolts"
+   ],
+   "name_ar": "كارتير الزيت (الحوض)",
+   "name_ar_short": "الكارتير",
+   "name_en": "Oil pan",
+   "name_en_tech": "Oil sump",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 1,
+   "layer": 0,
+   "function": "بيجمّع زيت الموتور اللي بيرجع من كل الأجزاء، وطلمبة الزيت بتسحب منه عشان تلفّه تاني.",
+   "failure": "خبط من تحت بيخرمه أو يلوّي حرفه فيسرب زيت، وضغط الزيت ينزل. خرم صغير ممكن يكبّس الموتور لو الزيت خلص.",
+   "location": "قاع الموتور خالص، تحت البلوك، ومعه طبة تفريغ.",
+   "recognize": "حوض معدني مضلّع (ريبرات) في أسفل الموتور، فيه مسمار تفريغ في أقل نقطة.",
+   "view": "low",
+   "synonyms_ar": [
+    "الكارتير",
+    "sump",
+    "oil pan"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     -0.23,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_pan__iso.png",
+    "inplace": "parts/oil_pan__inplace.png",
+    "section": "parts/oil_pan__section.png"
+   }
+  },
+  {
+   "id": "oil_cap",
+   "mesh": [
+    "oil_cap"
+   ],
+   "name_ar": "غطا تعبئة الزيت",
+   "name_ar_short": "غطا الزيت",
+   "name_en": "Oil filler cap",
+   "name_en_tech": "Oil filler cap",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 2,
+   "layer": 0,
+   "function": "بيقفل فتحة تعبئة الزيت في غطا الكامات، وبيمنع رش الزيت والبخار من الخروج.",
+   "failure": "لو سايب أو مش مقفول: رش زيت على الموتور. لو لقيت طحينة/جيري فاتح تحت الغطا ده معناه رطوبة أو ماية داخلة الزيت.",
+   "location": "فوق غطا الكامات، ومكتوب عليه نوع الزيت أو مرسوم عليه علبة زيت.",
+   "recognize": "غطا بلاستيك/معدن دائري بعلامة علبة زيت، بيتفك باللف باليد.",
+   "view": "top",
+   "synonyms_ar": [
+    "غطا الزيت",
+    "oil cap"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0.21,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_cap__iso.png",
+    "inplace": "parts/oil_cap__inplace.png",
+    "section": "parts/oil_cap__section.png"
+   }
+  },
+  {
+   "id": "drain_plug",
+   "mesh": [
+    "drain_plug"
+   ],
+   "name_ar": "طبة تفريغ الزيت",
+   "name_ar_short": "طبة الزيت",
+   "name_en": "Drain plug",
+   "name_en_tech": "Oil drain plug",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بتقفل فتحة تفريغ الزيت من الكارتير عند تغيير الزيت.",
+   "failure": "لو مش محكمة أو الوردة (washer) تالفة: تسريب زيت من تحت الموتور، ونقص زيت تدريجي.",
+   "location": "أقل نقطة في الكارتير، من تحت.",
+   "recognize": "مسمار كبير برأس سداسي في قاع الكارتير، وراه وردة نحاس/ألومنيوم.",
+   "view": "low",
+   "synonyms_ar": [
+    "طبة الكارتير",
+    "drain plug"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     -0.23,
+     0.045
+    ]
+   },
+   "images": {
+    "iso": "parts/drain_plug__iso.png",
+    "inplace": "parts/drain_plug__inplace.png",
+    "section": "parts/drain_plug__section.png"
+   }
+  },
+  {
+   "id": "oil_pickup",
+   "mesh": [
+    "oil_pickup"
+   ],
+   "name_ar": "مصّاص الزيت (الشبكة)",
+   "name_ar_short": "مصّاص الزيت",
+   "name_en": "Oil pickup",
+   "name_en_tech": "Oil strainer / pickup tube",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 4,
+   "layer": 2,
+   "function": "بياخد الزيت من قاع الكارتير وبيصفيه من الشوائب الكبيرة قبل الطلمبة.",
+   "failure": "لو اتسد بالقشور والطين: الطلمبة تشفط هوا بدل زيت، الضغط ينزل، والموتور يتآكل بسرعة.",
+   "location": "جوه الكارتير، تحت مستوى الزيت، ومتوصل بالطلمبة بماسورة.",
+   "recognize": "ماسورة معدنية آخرها شبكة (صفاية) مستطيلة أو بيضاوية، قريبة جدًا من قاع الكارتير.",
+   "view": "low",
+   "synonyms_ar": [
+    "مصاص الزيت",
+    "oil pickup",
+    "strainer"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     -0.03,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_pickup__iso.png",
+    "inplace": "parts/oil_pickup__inplace.png",
+    "section": "parts/oil_pickup__section.png"
+   }
+  },
+  {
+   "id": "oil_pump",
+   "mesh": [
+    "oil_pump"
+   ],
+   "name_ar": "طلمبة الزيت",
+   "name_ar_short": "طلمبة الزيت",
+   "name_en": "Oil pump",
+   "name_en_tech": "Oil pump",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 5,
+   "layer": 2,
+   "function": "بتسحب الزيت من الكارتير وتدفعه بضغط لكل مجاري الموتور: الكراسي والكامات والصمامات.",
+   "failure": "لو ضعفت أو صمام تنفيسها علّق: ضغط زيت واطي، لمبة زيت بتنوّر، وصوت طقطقة معدنية بتزيد مع الحمل.",
+   "location": "جوه الموتور، غالبًا حوالين الكرنك في مقدمة البلوك أو في الكارتير.",
+   "recognize": "طلمبة تروس (gear) أو دوّارة (rotor) معدنية صغيرة، بتتحرك من الكرنك أو الجنزير.",
+   "view": "front",
+   "synonyms_ar": [
+    "طرمبة الزيت",
+    "oil pump"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.085,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_pump__iso.png",
+    "inplace": "parts/oil_pump__inplace.png",
+    "section": "parts/oil_pump__section.png"
+   }
+  },
+  {
+   "id": "oil_filter",
+   "mesh": [
+    "oil_filter",
+    "oil_filter_base"
+   ],
+   "name_ar": "فلتر الزيت",
+   "name_ar_short": "فلتر الزيت",
+   "name_en": "Oil filter",
+   "name_en_tech": "Oil filter",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 6,
+   "layer": 0,
+   "function": "بيفلتر الشوائب المعدنية والكربون من الزيت قبل ما يرجع للموتور.",
+   "failure": "لو اتسد أو فاض وقته: الزيت يمر من صمام التجاوز من غير فلترة، فيتآكل الكراسي والكرنك أسرع، وضغط الزيت يضعف.",
+   "location": "على جنب البلوك، متوصل بقاعدة على دورة الزيت، وسهل الوصول له من تحت.",
+   "recognize": "أسطوانة معدنية (أو بلاستيك في الموتورات الحديثة) بتتفك باللف، وفيها جوان دائري.",
+   "view": "intake",
+   "synonyms_ar": [
+    "فلتر زيت",
+    "oil filter"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.14
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_filter__iso.png",
+    "inplace": "parts/oil_filter__inplace.png",
+    "section": "parts/oil_filter__section.png"
+   }
+  },
+  {
+   "id": "dipstick",
+   "mesh": [
+    "dipstick_tube",
+    "dipstick_handle"
+   ],
+   "name_ar": "عصاية الزيت (المقياس)",
+   "name_ar_short": "عصاية الزيت",
+   "name_en": "Dipstick",
+   "name_en_tech": "Oil dipstick",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 7,
+   "layer": 0,
+   "function": "بتقيس مستوى الزيت في الكارتير وبتوريك حالته (لون وقوام).",
+   "failure": "لو مش مقفولة كويس: رش زيت وبخار من الفتحة، ودخول هوا للبلوك. لو القراءة فوق العلامة: زيادة زيت بيعمل رغوة وتلف للكاتاليزر.",
+   "location": "ماسورة رفيعة طالعة من البلوك أو الكارتير، طرفها ظاهر فوق الموتور.",
+   "recognize": "عصاية معدنية طويلة بحلقة في إيدها وعلامتين (min و max) قريبين من آخرها.",
+   "view": "front",
+   "synonyms_ar": [
+    "عصاية الزيت",
+    "dipstick"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     -0.15
+    ]
+   },
+   "images": {
+    "iso": "parts/dipstick__iso.png",
+    "inplace": "parts/dipstick__inplace.png",
+    "section": "parts/dipstick__section.png"
+   }
+  },
+  {
+   "id": "oil_pressure_switch",
+   "mesh": [
+    "oil_switch"
+   ],
+   "name_ar": "حساس ضغط الزيت",
+   "name_ar_short": "حساس ضغط الزيت",
+   "name_en": "Oil pressure switch",
+   "name_en_tech": "Oil pressure switch",
+   "system": "lube",
+   "sub": "lube_all",
+   "order": 8,
+   "layer": 0,
+   "function": "بيقيس إن ضغط الزيت موجود، وبيطفي لمبة الزيت في التابلوه لما الضغط يبقى كافي.",
+   "failure": "لو بايظ: لمبة زيت بتنوّر وهي مش محتاجة، أو أسوأ — لمبة مش بتنوّر والضغط واطي فعلاً، فالموتور يتلف من غير إنذار.",
+   "location": "على جنب البلوك، في مجرى الزيت الرئيسي.",
+   "recognize": "حساس صغير بمسمار وموصل كهربائي واحد، جنب فلتر الزيت غالبًا.",
+   "view": "intake",
+   "synonyms_ar": [
+    "حساس ضغط الزيت",
+    "oil pressure switch"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.095
+    ]
+   },
+   "images": {
+    "iso": "parts/oil_pressure_switch__iso.png",
+    "inplace": "parts/oil_pressure_switch__inplace.png",
+    "section": "parts/oil_pressure_switch__section.png"
+   }
+  },
+  {
+   "id": "water_pump",
+   "mesh": [
+    "pump_body",
+    "pump_pulley"
+   ],
+   "name_ar": "طلمبة الماية",
+   "name_ar_short": "طلمبة الماية",
+   "name_en": "Water pump",
+   "name_en_tech": "Coolant pump",
+   "system": "cooling",
+   "sub": "cooling_all",
+   "order": 1,
+   "layer": 0,
+   "function": "بتلف الماية في دورة التبريد: من الردياتير للبلوك والرأس وترجع، عشان الحرارة تتوزع وتتطلع في الردياتير.",
+   "failure": "تسريب من السيل (خرم تصريف تحت الطلمبة) أو رولمان بايظ: صوت صرير/ونة، تسريب ماية، وسخونة الموتور.",
+   "location": "على مقدمة البلوك، بتتحرك بسير الملحقات أو الجنزير.",
+   "recognize": "قطعة معدنية ببكرة بره وريشة (impeller) جوه، وفيها خرم تصريف صغير من تحت.",
+   "view": "front",
+   "synonyms_ar": [
+    "طرمبة الماية",
+    "water pump"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.29,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/water_pump__iso.png",
+    "inplace": "parts/water_pump__inplace.png",
+    "section": "parts/water_pump__section.png"
+   }
+  },
+  {
+   "id": "thermostat",
+   "mesh": [
+    "thermostat"
+   ],
+   "name_ar": "الثرموستات (منظّم الحرارة)",
+   "name_ar_short": "الثرموستات",
+   "name_en": "Thermostat",
+   "name_en_tech": "Thermostat",
+   "system": "cooling",
+   "sub": "cooling_all",
+   "order": 2,
+   "layer": 1,
+   "function": "بيفتح ويقفل ممر الماية للردياتير حسب الحرارة: مقفول عشان الموتور يسخن بسرعة، ويفتح على ٨٥–٩٠° عشان يبرد.",
+   "failure": "لو علّق مقفول: سخونة سريعة وفوران. لو علّق مفتوح: الموتور يبقى بارد دايمًا، استهلاك بنزين أعلى، والتكييف/التدفئة ضعيفة.",
+   "location": "جوه بيت الثرموستات، في ممر الماية الخارج للردياتير.",
+   "recognize": "قرص معدني صغير بياي شمعي جواه، بيتفتح لما يسخن في ماية مغلية — تقدر تجربه في كوباية.",
+   "view": "rear",
+   "synonyms_ar": [
+    "الترموستات",
+    "thermostat"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.052,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/thermostat__iso.png",
+    "inplace": "parts/thermostat__inplace.png",
+    "section": "parts/thermostat__section.png"
+   }
+  },
+  {
+   "id": "thermostat_housing",
+   "mesh": [
+    "thermostat_housing"
+   ],
+   "name_ar": "بيت الثرموستات",
+   "name_ar_short": "بيت الثرموستات",
+   "name_en": "Thermostat housing",
+   "name_en_tech": "Thermostat housing",
+   "system": "cooling",
+   "sub": "cooling_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بيحتوي الثرموستات وبيوصّل ممرات الماية بين الرأس والردياتير، وفيه حساس الحرارة غالبًا.",
+   "failure": "تسريب من الجوان أو شرخ في البلاستيك: نقص ماية مستمر وسخونة.",
+   "location": "على مقدمة الرأس أو جنب الموتور، في أول خرطوم الماية العلوي.",
+   "recognize": "قطعة بلاستيك/ألومنيوم صغيرة بشكل كوع، ماسكة بمسمارين، وبيخرج منها خرطوم تخين للردياتير.",
+   "view": "rear",
+   "synonyms_ar": [
+    "بيت الترموستات",
+    "thermostat housing"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.11,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/thermostat_housing__iso.png",
+    "inplace": "parts/thermostat_housing__inplace.png",
+    "section": "parts/thermostat_housing__section.png"
+   }
+  },
+  {
+   "id": "coolant_sensor",
+   "mesh": [
+    "coolant_sensor"
+   ],
+   "name_ar": "حساس حرارة الماية",
+   "name_ar_short": "حساس الحرارة",
+   "name_en": "Coolant temperature sensor",
+   "name_en_tech": "ECT sensor",
+   "system": "cooling",
+   "sub": "cooling_all",
+   "order": 4,
+   "layer": 0,
+   "function": "بيقيس حرارة الماية وبيبعت القراءة للكمبيوتر عشان يظبط خليط البنزين والمراوح والتوقيت.",
+   "failure": "قراءة غلط: الموتور يشتغل غني أو فقير، المراوح متشتغلش فتسخن، أو تشتغل دايمًا، ولمبة الموتور تنوّر.",
+   "location": "على بيت الثرموستات أو الرأس، في ممر الماية.",
+   "recognize": "حساس صغير بفيشة كهربائية، جنب بيت الثرموستات، وغالبًا لونه أسود أو أصفر بلاستيك.",
+   "view": "rear",
+   "synonyms_ar": [
+    "حساس حرارة الماية",
+    "ECT sensor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.11,
+     0.045,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/coolant_sensor__iso.png",
+    "inplace": "parts/coolant_sensor__inplace.png",
+    "section": "parts/coolant_sensor__section.png"
+   }
+  },
+  {
+   "id": "crank_pulley",
+   "mesh": [
+    "crank_pulley"
+   ],
+   "name_ar": "بكرة الكرنك (الدبرياج الحمّال)",
+   "name_ar_short": "بكرة الكرنك",
+   "name_en": "Crankshaft pulley",
+   "name_en_tech": "Crank pulley / harmonic balancer",
+   "system": "belt",
+   "sub": "belt_all",
+   "order": 1,
+   "layer": 0,
+   "function": "بتاخد الحركة من الكرنك لسير الملحقات (دينامو، تكييف، طلمبة ماية)، وفي معظم الموتورات فيها مُخمّد اهتزاز مطاطي.",
+   "failure": "المطاط الداخلي بيشيخ: صوت صرير أو ونة، رجّة في السير، وساعات البكرة تتفرتك وتقطع السير.",
+   "location": "أقصى مقدمة الكرنك، أكبر بكرة في الموتور.",
+   "recognize": "بكرة كبيرة بأخاديد للسير في مقدمة الموتور، وفيها طبقة مطاط بين حلقتين معدنتين.",
+   "view": "front",
+   "synonyms_ar": [
+    "بكرة الكرنك",
+    "crank pulley",
+    "harmonic balancer"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.43,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/crank_pulley__iso.png",
+    "inplace": "parts/crank_pulley__inplace.png",
+    "section": "parts/crank_pulley__section.png"
+   }
+  },
+  {
+   "id": "belt",
+   "mesh": [
+    "belt"
+   ],
+   "name_ar": "سير الملحقات",
+   "name_ar_short": "السير",
+   "name_en": "Accessory drive belt",
+   "name_en_tech": "Serpentine belt",
+   "system": "belt",
+   "sub": "belt_all",
+   "order": 2,
+   "layer": 0,
+   "function": "بينقل الحركة من بكرة الكرنك للدينامو وطلمبة الماية والكمبروسر وطلمبة الباور.",
+   "failure": "تشقق أو صرير: صوت صفير عالي عند الدوارة أو مع التحميل، ونقص شحن البطارية لو السير بيزحلق. لو قطع: البطارية مش بتتشحن والموتور يسخن فورًا.",
+   "location": "مقدمة الموتور، ملفوف على كل البكرات.",
+   "recognize": "سير مطاطي مسنّن أو بأخاديد على وشه، ملفوف في مسار متعرج حوالين البكرات.",
+   "view": "front",
+   "synonyms_ar": [
+    "سير الموتور",
+    "serpentine belt",
+    "drive belt"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.36,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/belt__iso.png",
+    "inplace": "parts/belt__inplace.png",
+    "section": "parts/belt__section.png"
+   }
+  },
+  {
+   "id": "belt_tensioner",
+   "mesh": [
+    "belt_tensioner_pulley",
+    "belt_tensioner_arm"
+   ],
+   "name_ar": "شداد السير",
+   "name_ar_short": "شداد السير",
+   "name_en": "Belt tensioner",
+   "name_en_tech": "Belt tensioner",
+   "system": "belt",
+   "sub": "belt_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بيفضل السير مشدود بضغط ثابت (بياي أو هيدروليكي) عشان ما يزحلقش على البكرات.",
+   "failure": "بياي ضعيف: صرير وصفير، واهتزاز السير، وممكن السير يطلع من مكانه.",
+   "location": "على مسار السير، غالبًا جنب الدينامو أو في النص.",
+   "recognize": "بكرة صغيرة على ذراع بياي، بتتحرك لما تضغط عليها بمفتاح.",
+   "view": "front",
+   "synonyms_ar": [
+    "شداد السير",
+    "belt tensioner"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.36,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/belt_tensioner__iso.png",
+    "inplace": "parts/belt_tensioner__inplace.png",
+    "section": "parts/belt_tensioner__section.png"
+   }
+  },
+  {
+   "id": "idler_pulley",
+   "mesh": [
+    "idler_pulley",
+    "idler_mount"
+   ],
+   "name_ar": "بكرة توجيه السير (البلية)",
+   "name_ar_short": "بلية السير",
+   "name_en": "Idler pulley",
+   "name_en_tech": "Idler pulley",
+   "system": "belt",
+   "sub": "belt_all",
+   "order": 4,
+   "layer": 0,
+   "function": "بتوجه مسار السير وبتزود مساحة التلامس على البكرات المهمة.",
+   "failure": "رولمانها بيبوظ: صوت ونة معدنية بتزيد مع السرعة، وسخونة، وممكن تقفش وتقطع السير.",
+   "location": "على مسار السير، جنب الشداد.",
+   "recognize": "بكرة ملساء صغيرة بدون أي وصلة لمضخة أو مولّد، بتلف حرة.",
+   "view": "front",
+   "synonyms_ar": [
+    "بلية السير",
+    "idler pulley"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.36,
+     0,
+     0
+    ]
+   },
+   "images": {
+    "iso": "parts/idler_pulley__iso.png",
+    "inplace": "parts/idler_pulley__inplace.png",
+    "section": "parts/idler_pulley__section.png"
+   }
+  },
+  {
+   "id": "ac_compressor",
+   "mesh": [
+    "ac_body",
+    "ac_clutch"
+   ],
+   "name_ar": "كمبروسر التكييف",
+   "name_ar_short": "الكمبروسر",
+   "name_en": "AC compressor",
+   "name_en_tech": "Air conditioning compressor",
+   "system": "belt",
+   "sub": "belt_all",
+   "order": 5,
+   "layer": 0,
+   "function": "بيضغط غاز التكييف وبيحركه في دورة التبريد جوه العربية.",
+   "failure": "لو قفش أو باظ: التكييف مبيبردش، صوت صرير أو خبط من الكمبروسر، وساعات السير بيقطع. تسريب من السيل بيخلي الغاز يخلص.",
+   "location": "على جنب الموتور، بيتحرك بسير الملحقات، ومتوصل بخراطيم الغاز.",
+   "recognize": "قطعة معدنية كبيرة أسطوانية/مستطيلة ببكرة سير، وبيخرج منها خرطومين معدنيين (ضغط عالي وواطي).",
+   "view": "low",
+   "synonyms_ar": [
+    "كمبروسر التكييف",
+    "AC compressor"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0,
+     0,
+     0.18
+    ]
+   },
+   "images": {
+    "iso": "parts/ac_compressor__iso.png",
+    "inplace": "parts/ac_compressor__inplace.png",
+    "section": "parts/ac_compressor__section.png"
+   }
+  }
+ ]
+}
