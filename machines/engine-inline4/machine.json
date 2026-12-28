@@ -167,7 +167,39 @@
     "iso": "parts/block__iso.png",
     "inplace": "parts/block__inplace.png",
     "section": "parts/block__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.284,
+     "y": 0.362,
+     "text_ar": "وش البلوك الأمامي، عليه غطا التوقيت"
+    },
+    {
+     "n": 2,
+     "x": 0.629,
+     "y": 0.88,
+     "text_ar": "حرف الكارتير، الكارتير بيتربط عليه"
+    },
+    {
+     "n": 3,
+     "x": 0.78,
+     "y": 0.718,
+     "text_ar": "وش البلوك الخلفي، الفتيس بيتربط هنا"
+    },
+    {
+     "n": 4,
+     "x": 0.613,
+     "y": 0.792,
+     "text_ar": "قاع البلوك، الزيت بينزل منه للكارتير"
+    },
+    {
+     "n": 5,
+     "x": 0.706,
+     "y": 0.568,
+     "text_ar": "خرم سيل الكرنك، بينقط زيت لو باهت"
+    }
+   ]
   },
   {
    "id": "crankshaft",
@@ -203,7 +235,39 @@
     "iso": "parts/crankshaft__iso.png",
     "inplace": "parts/crankshaft__inplace.png",
     "section": "parts/crankshaft__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.203,
+     "y": 0.342,
+     "text_ar": "مقدمة الكرنك اللي البكرة بتتربط عليها"
+    },
+    {
+     "n": 2,
+     "x": 0.558,
+     "y": 0.529,
+     "text_ar": "مجرى الكرسي، هنا بيتآكل لو الزيت قل"
+    },
+    {
+     "n": 3,
+     "x": 0.399,
+     "y": 0.368,
+     "text_ar": "مجرى البيل، بيطقطق أول ما يتآكل"
+    },
+    {
+     "n": 4,
+     "x": 0.353,
+     "y": 0.512,
+     "text_ar": "الثقل الموازن، لو اتشرخ الكرنك يرن"
+    },
+    {
+     "n": 5,
+     "x": 0.885,
+     "y": 0.585,
+     "text_ar": "طرف الكرنك، الفلام بيتسنتر على الطرف ده"
+    }
+   ]
   },
   {
    "id": "main_bearings",
@@ -248,7 +312,27 @@
     "iso": "parts/main_bearings__iso.png",
     "inplace": "parts/main_bearings__inplace.png",
     "section": "parts/main_bearings__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.212,
+     "y": 0.333,
+     "text_ar": "حرف السبيكة، منه بيتقاس الخلوص"
+    },
+    {
+     "n": 2,
+     "x": 0.912,
+     "y": 0.698,
+     "text_ar": "السطح الداخلي، هنا بيتآكل لو الزيت قل"
+    },
+    {
+     "n": 3,
+     "x": 0.177,
+     "y": 0.423,
+     "text_ar": "الطرف التاني، بيرجع في نفس مكانه واتجاهه"
+    }
+   ]
   },
   {
    "id": "main_caps",
@@ -288,7 +372,27 @@
     "iso": "parts/main_caps__iso.png",
     "inplace": "parts/main_caps__inplace.png",
     "section": "parts/main_caps__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.154,
+     "y": 0.452,
+     "text_ar": "وش الغطا، بيتقفل على الكرسي"
+    },
+    {
+     "n": 2,
+     "x": 0.624,
+     "y": 0.575,
+     "text_ar": "الظهر، هنا بيتحط رقم الترتيب"
+    },
+    {
+     "n": 3,
+     "x": 0.906,
+     "y": 0.655,
+     "text_ar": "جوه الغطا، السبيكة بتقعد هنا"
+    }
+   ]
   },
   {
    "id": "pistons",
@@ -328,7 +432,33 @@
     "iso": "parts/pistons__iso.png",
     "inplace": "parts/pistons__inplace.png",
     "section": "parts/pistons__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.266,
+     "y": 0.237,
+     "text_ar": "وش البستم، هنا بيحصل الاحتراق"
+    },
+    {
+     "n": 2,
+     "x": 0.402,
+     "y": 0.654,
+     "text_ar": "جنب البستم، بيحك في الأسطوانة"
+    },
+    {
+     "n": 3,
+     "x": 0.57,
+     "y": 0.624,
+     "text_ar": "قاع البستم، بيت مسمار البستم جوه"
+    },
+    {
+     "n": 4,
+     "x": 0.782,
+     "y": 0.513,
+     "text_ar": "آخر الجناب، هنا بيتأكل من الميل"
+    }
+   ]
   },
   {
    "id": "comp_rings",
@@ -371,7 +501,27 @@
     "iso": "parts/comp_rings__iso.png",
     "inplace": "parts/comp_rings__inplace.png",
     "section": "parts/comp_rings__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.264,
+     "y": 0.28,
+     "text_ar": "وش الحلقة، لازم يفضل حر في المجرى"
+    },
+    {
+     "n": 2,
+     "x": 0.583,
+     "y": 0.675,
+     "text_ar": "الوش الداخلي، بيركب في مجرى البستم"
+    },
+    {
+     "n": 3,
+     "x": 0.676,
+     "y": 0.651,
+     "text_ar": "سطح الحلقة، لو اتكسر بيخرمط الأسطوانة"
+    }
+   ]
   },
   {
    "id": "oil_rings",
@@ -410,7 +560,27 @@
     "iso": "parts/oil_rings__iso.png",
     "inplace": "parts/oil_rings__inplace.png",
     "section": "parts/oil_rings__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.259,
+     "y": 0.283,
+     "text_ar": "وش الحلقة، بيقعد في المجرى التالت"
+    },
+    {
+     "n": 2,
+     "x": 0.534,
+     "y": 0.67,
+     "text_ar": "الوش الداخلي، بيرجع الزيت الزيادة"
+    },
+    {
+     "n": 3,
+     "x": 0.487,
+     "y": 0.577,
+     "text_ar": "سطح الحلقة، لو اتآكل الزيت يعدي للاحتراق"
+    }
+   ]
   },
   {
    "id": "piston_pins",
@@ -450,7 +620,27 @@
     "iso": "parts/piston_pins__iso.png",
     "inplace": "parts/piston_pins__inplace.png",
     "section": "parts/piston_pins__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.29,
+     "y": 0.297,
+     "text_ar": "وش المسمار، بيركب في البستم بكلبس"
+    },
+    {
+     "n": 2,
+     "x": 0.658,
+     "y": 0.673,
+     "text_ar": "من جوه، المسمار مجوف عشان الوزن"
+    },
+    {
+     "n": 3,
+     "x": 0.894,
+     "y": 0.527,
+     "text_ar": "السطح الخارجي، بيلف في البيل"
+    }
+   ]
   },
   {
    "id": "rods",
@@ -490,7 +680,33 @@
     "iso": "parts/rods__iso.png",
     "inplace": "parts/rods__inplace.png",
     "section": "parts/rods__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.254,
+     "y": 0.226,
+     "text_ar": "الطرف الصغير، بيركب على مسمار البستم"
+    },
+    {
+     "n": 2,
+     "x": 0.816,
+     "y": 0.342,
+     "text_ar": "الطرف الكبير، بيلف على مجرى الكرنك"
+    },
+    {
+     "n": 3,
+     "x": 0.779,
+     "y": 0.648,
+     "text_ar": "جوه الطرف الكبير، السبيكة بتقعد هنا"
+    },
+    {
+     "n": 4,
+     "x": 0.579,
+     "y": 0.739,
+     "text_ar": "ساق البيل، الشروخ بتبدأ من هنا"
+    }
+   ]
   },
   {
    "id": "rod_caps",
@@ -529,7 +745,27 @@
     "iso": "parts/rod_caps__iso.png",
     "inplace": "parts/rod_caps__inplace.png",
     "section": "parts/rod_caps__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.164,
+     "y": 0.333,
+     "text_ar": "وش الغطا، بيتقفل على الطرف الكبير"
+    },
+    {
+     "n": 2,
+     "x": 0.822,
+     "y": 0.521,
+     "text_ar": "الظهر، هنا بيتحط رقم الترتيب"
+    },
+    {
+     "n": 3,
+     "x": 0.644,
+     "y": 0.654,
+     "text_ar": "جوه الغطا، السبيكة بتقعد هنا"
+    }
+   ]
   },
   {
    "id": "rod_bearings",
@@ -572,7 +808,27 @@
     "iso": "parts/rod_bearings__iso.png",
     "inplace": "parts/rod_bearings__inplace.png",
     "section": "parts/rod_bearings__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.214,
+     "y": 0.246,
+     "text_ar": "حرف السبيكة، منه بيتقاس الخلوص"
+    },
+    {
+     "n": 2,
+     "x": 0.633,
+     "y": 0.697,
+     "text_ar": "السطح الداخلي، بيلف على مجرى الكرنك"
+    },
+    {
+     "n": 3,
+     "x": 0.86,
+     "y": 0.48,
+     "text_ar": "الظهر، ناحية البيل"
+    }
+   ]
   },
   {
    "id": "flywheel",
@@ -609,7 +865,33 @@
     "iso": "parts/flywheel__iso.png",
     "inplace": "parts/flywheel__inplace.png",
     "section": "parts/flywheel__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.521,
+     "y": 0.749,
+     "text_ar": "وش الفلام، الكلتش بيقعد عليه"
+    },
+    {
+     "n": 2,
+     "x": 0.677,
+     "y": 0.302,
+     "text_ar": "ترس المارش، المارش بيعشق هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.258,
+     "y": 0.55,
+     "text_ar": "حرف الترس، لو اتأكل المارش يزعق"
+    },
+    {
+     "n": 4,
+     "x": 0.355,
+     "y": 0.74,
+     "text_ar": "وش التلامس، لازم يكون مستوي"
+    }
+   ]
   },
   {
    "id": "head",
@@ -646,7 +928,33 @@
     "iso": "parts/head__iso.png",
     "inplace": "parts/head__inplace.png",
     "section": "parts/head__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.411,
+     "y": 0.599,
+     "text_ar": "جنب الراس، فيه طبات الماية"
+    },
+    {
+     "n": 2,
+     "x": 0.961,
+     "y": 0.392,
+     "text_ar": "وش الراس، بيتحكم على الجازكيت"
+    },
+    {
+     "n": 3,
+     "x": 0.885,
+     "y": 0.561,
+     "text_ar": "آخر الراس، ممرات الزيت والماية"
+    },
+    {
+     "n": 4,
+     "x": 0.661,
+     "y": 0.551,
+     "text_ar": "فوق الراس، كراسي الكامات"
+    }
+   ]
   },
   {
    "id": "head_gasket",
@@ -683,7 +991,33 @@
     "iso": "parts/head_gasket__iso.png",
     "inplace": "parts/head_gasket__inplace.png",
     "section": "parts/head_gasket__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.28,
+     "y": 0.36,
+     "text_ar": "فتحة الأسطوانة، لو اتقطعت الكبس يهرب"
+    },
+    {
+     "n": 2,
+     "x": 0.783,
+     "y": 0.731,
+     "text_ar": "حرف الجازكيت، بيتحكم بالترتيب"
+    },
+    {
+     "n": 3,
+     "x": 0.678,
+     "y": 0.651,
+     "text_ar": "بين الفتحات، الضغط هنا عالي"
+    },
+    {
+     "n": 4,
+     "x": 0.823,
+     "y": 0.643,
+     "text_ar": "خرم مسمار، الربط بيعدي من هنا"
+    }
+   ]
   },
   {
    "id": "head_bolts",
@@ -719,7 +1053,27 @@
     "iso": "parts/head_bolts__iso.png",
     "inplace": "parts/head_bolts__inplace.png",
     "section": "parts/head_bolts__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.27,
+     "y": 0.266,
+     "text_ar": "راس المسمار، بيتشد بترتيب معين"
+    },
+    {
+     "n": 2,
+     "x": 0.551,
+     "y": 0.598,
+     "text_ar": "جسم المسمار، بيتمدد بالحرارة"
+    },
+    {
+     "n": 3,
+     "x": 0.787,
+     "y": 0.548,
+     "text_ar": "السن، لو اتشد زيادة يتقطع"
+    }
+   ]
   },
   {
    "id": "intake_valves",
@@ -762,7 +1116,27 @@
     "iso": "parts/intake_valves__iso.png",
     "inplace": "parts/intake_valves__inplace.png",
     "section": "parts/intake_valves__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.257,
+     "y": 0.467,
+     "text_ar": "وش الصمام، بيسد فتحة السحب"
+    },
+    {
+     "n": 2,
+     "x": 0.589,
+     "y": 0.635,
+     "text_ar": "الساق، بتتحرك جوه الدليل"
+    },
+    {
+     "n": 3,
+     "x": 0.786,
+     "y": 0.717,
+     "text_ar": "الساق، لو اتآكل زيت ينزل للأسطوانة"
+    }
+   ]
   },
   {
    "id": "exhaust_valves",
@@ -805,7 +1179,27 @@
     "iso": "parts/exhaust_valves__iso.png",
     "inplace": "parts/exhaust_valves__inplace.png",
     "section": "parts/exhaust_valves__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.275,
+     "y": 0.503,
+     "text_ar": "وش الصمام، بيشوف أعلى حرارة"
+    },
+    {
+     "n": 2,
+     "x": 0.893,
+     "y": 0.502,
+     "text_ar": "الساق، بتتوسع بالحرارة"
+    },
+    {
+     "n": 3,
+     "x": 0.732,
+     "y": 0.717,
+     "text_ar": "طرف الساق، البلية بتدوس هنا"
+    }
+   ]
   },
   {
    "id": "valve_springs",
@@ -856,7 +1250,27 @@
     "iso": "parts/valve_springs__iso.png",
     "inplace": "parts/valve_springs__inplace.png",
     "section": "parts/valve_springs__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.454,
+     "y": 0.523,
+     "text_ar": "السلك، لو ضعف الصمام ميقفلش"
+    },
+    {
+     "n": 2,
+     "x": 0.569,
+     "y": 0.586,
+     "text_ar": "اللفات، بتتضغط كل شوط"
+    },
+    {
+     "n": 3,
+     "x": 0.803,
+     "y": 0.728,
+     "text_ar": "قاعدة السلك، لو اتكسرت السلك يقع"
+    }
+   ]
   },
   {
    "id": "retainers",
@@ -907,7 +1321,27 @@
     "iso": "parts/retainers__iso.png",
     "inplace": "parts/retainers__inplace.png",
     "section": "parts/retainers__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.305,
+     "y": 0.357,
+     "text_ar": "الطبق، بيمسك السلك في مكانه"
+    },
+    {
+     "n": 2,
+     "x": 0.794,
+     "y": 0.715,
+     "text_ar": "القرص، السلك بيتسند عليه"
+    },
+    {
+     "n": 3,
+     "x": 0.699,
+     "y": 0.674,
+     "text_ar": "السطح الخارجي، لو اتأكل الصمام يقع"
+    }
+   ]
   },
   {
    "id": "tappets",
@@ -959,7 +1393,27 @@
     "iso": "parts/tappets__iso.png",
     "inplace": "parts/tappets__inplace.png",
     "section": "parts/tappets__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.316,
+     "y": 0.331,
+     "text_ar": "وش التاكيت، الكام بيضغط عليه"
+    },
+    {
+     "n": 2,
+     "x": 0.898,
+     "y": 0.616,
+     "text_ar": "الوش الداخلي، الصمام بيقعد جواه"
+    },
+    {
+     "n": 3,
+     "x": 0.718,
+     "y": 0.696,
+     "text_ar": "الجسم، بيتحرك جوه الدليل"
+    }
+   ]
   },
   {
    "id": "intake_cam",
@@ -995,7 +1449,27 @@
     "iso": "parts/intake_cam__iso.png",
     "inplace": "parts/intake_cam__inplace.png",
     "section": "parts/intake_cam__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.187,
+     "y": 0.405,
+     "text_ar": "وش الكام الأمامي، ترس التوقيت بيركب هنا"
+    },
+    {
+     "n": 2,
+     "x": 0.477,
+     "y": 0.482,
+     "text_ar": "الحدبة، بتضغط على التاكيت"
+    },
+    {
+     "n": 3,
+     "x": 0.808,
+     "y": 0.61,
+     "text_ar": "مجرى الكام، بيلف على الكراسي"
+    }
+   ]
   },
   {
    "id": "exhaust_cam",
@@ -1031,7 +1505,27 @@
     "iso": "parts/exhaust_cam__iso.png",
     "inplace": "parts/exhaust_cam__inplace.png",
     "section": "parts/exhaust_cam__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.207,
+     "y": 0.352,
+     "text_ar": "وش الكام الأمامي، ترس التوقيت بيركب هنا"
+    },
+    {
+     "n": 2,
+     "x": 0.335,
+     "y": 0.413,
+     "text_ar": "الحدبة، بتضغط على التاكيت"
+    },
+    {
+     "n": 3,
+     "x": 0.808,
+     "y": 0.61,
+     "text_ar": "مجرى الكام، بيلف على الكراسي"
+    }
+   ]
   },
   {
    "id": "cam_caps",
@@ -1074,7 +1568,27 @@
     "iso": "parts/cam_caps__iso.png",
     "inplace": "parts/cam_caps__inplace.png",
     "section": "parts/cam_caps__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.093,
+     "y": 0.478,
+     "text_ar": "وش الغطا، بيتقفل على الكام"
+    },
+    {
+     "n": 2,
+     "x": 0.697,
+     "y": 0.758,
+     "text_ar": "الظهر، بيتشد بمسمارين"
+    },
+    {
+     "n": 3,
+     "x": 0.884,
+     "y": 0.588,
+     "text_ar": "جوه الغطا، الكام بيلف هنا"
+    }
+   ]
   },
   {
    "id": "timing_chain",
@@ -1110,7 +1624,27 @@
     "iso": "parts/timing_chain__iso.png",
     "inplace": "parts/timing_chain__inplace.png",
     "section": "parts/timing_chain__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.328,
+     "y": 0.443,
+     "text_ar": "الجنزير، لو استطال التوقيت يزح"
+    },
+    {
+     "n": 2,
+     "x": 0.341,
+     "y": 0.236,
+     "text_ar": "الوصلات، بتتآكل وتبقى لها صوت"
+    },
+    {
+     "n": 3,
+     "x": 0.617,
+     "y": 0.091,
+     "text_ar": "الجنزير، لو اتقطع الموتور يزنق"
+    }
+   ]
   },
   {
    "id": "cam_sprockets",
@@ -1147,7 +1681,27 @@
     "iso": "parts/cam_sprockets__iso.png",
     "inplace": "parts/cam_sprockets__inplace.png",
     "section": "parts/cam_sprockets__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.294,
+     "y": 0.448,
+     "text_ar": "سنان الترس، لو اتأكلت التوقيت يزح"
+    },
+    {
+     "n": 2,
+     "x": 0.622,
+     "y": 0.553,
+     "text_ar": "علامة التوقيت، الكام بيتظبط عليها"
+    },
+    {
+     "n": 3,
+     "x": 0.331,
+     "y": 0.739,
+     "text_ar": "جوه الترس، بيلف على الكام"
+    }
+   ]
   },
   {
    "id": "crank_sprocket",
@@ -1183,7 +1737,27 @@
     "iso": "parts/crank_sprocket__iso.png",
     "inplace": "parts/crank_sprocket__inplace.png",
     "section": "parts/crank_sprocket__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.41,
+     "y": 0.295,
+     "text_ar": "سنان الترس، بيحرك الجنزير"
+    },
+    {
+     "n": 2,
+     "x": 0.454,
+     "y": 0.395,
+     "text_ar": "علامة التوقيت، لازم تطابق علامة الكام"
+    },
+    {
+     "n": 3,
+     "x": 0.296,
+     "y": 0.676,
+     "text_ar": "جوه الترس، بيركب على مقدمة الكرنك"
+    }
+   ]
   },
   {
    "id": "chain_tensioner",
@@ -1221,7 +1795,27 @@
     "iso": "parts/chain_tensioner__iso.png",
     "inplace": "parts/chain_tensioner__inplace.png",
     "section": "parts/chain_tensioner__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.589,
+     "y": 0.066,
+     "text_ar": "وش الشداد، بيضغط على الجنزير"
+    },
+    {
+     "n": 2,
+     "x": 0.434,
+     "y": 0.926,
+     "text_ar": "آخر الشداد، لو ضعف الجنزير يخبط"
+    },
+    {
+     "n": 3,
+     "x": 0.479,
+     "y": 0.76,
+     "text_ar": "الجسم، بيشتغل بضغط الزيت"
+    }
+   ]
   },
   {
    "id": "chain_guide",
@@ -1257,7 +1851,27 @@
     "iso": "parts/chain_guide__iso.png",
     "inplace": "parts/chain_guide__inplace.png",
     "section": "parts/chain_guide__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.442,
+     "y": 0.092,
+     "text_ar": "وش الدليل، الجنزير بيزحلق عليه"
+    },
+    {
+     "n": 2,
+     "x": 0.432,
+     "y": 0.207,
+     "text_ar": "الحرف، لو اتأكل الجنزير يقطع"
+    },
+    {
+     "n": 3,
+     "x": 0.469,
+     "y": 0.328,
+     "text_ar": "الجسم، ماسك الجنزير في طريقه"
+    }
+   ]
   },
   {
    "id": "timing_cover",
@@ -1295,7 +1909,27 @@
     "iso": "parts/timing_cover__iso.png",
     "inplace": "parts/timing_cover__inplace.png",
     "section": "parts/timing_cover__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.351,
+     "y": 0.841,
+     "text_ar": "وش الغطا، بيقفل على البلوك"
+    },
+    {
+     "n": 2,
+     "x": 0.678,
+     "y": 0.224,
+     "text_ar": "من جوه، الجنزير بيلف هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.347,
+     "y": 0.605,
+     "text_ar": "حرف الغطا، الوشرة بتمنع تسريب الزيت"
+    }
+   ]
   },
   {
    "id": "valve_cover",
@@ -1333,7 +1967,27 @@
     "iso": "parts/valve_cover__iso.png",
     "inplace": "parts/valve_cover__inplace.png",
     "section": "parts/valve_cover__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.717,
+     "y": 0.692,
+     "text_ar": "وش الغطا، عليه فتحة الزيت"
+    },
+    {
+     "n": 2,
+     "x": 0.741,
+     "y": 0.599,
+     "text_ar": "جوه الغطا، الكام بيلف هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.448,
+     "y": 0.684,
+     "text_ar": "حرف الغطا، الوشرة بتمنع تنقيط الزيت"
+    }
+   ]
   },
   {
    "id": "throttle_body",
@@ -1371,7 +2025,27 @@
     "iso": "parts/throttle_body__iso.png",
     "inplace": "parts/throttle_body__inplace.png",
     "section": "parts/throttle_body__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.425,
+     "y": 0.276,
+     "text_ar": "بوابة الهوا، بتتحكم في دخول الهوا"
+    },
+    {
+     "n": 2,
+     "x": 0.247,
+     "y": 0.591,
+     "text_ar": "خرم الهوا، لو اتوسخ العربية تنتش"
+    },
+    {
+     "n": 3,
+     "x": 0.352,
+     "y": 0.56,
+     "text_ar": "جسم البوابة، فيه حساس وضع البوابة"
+    }
+   ]
   },
   {
    "id": "intake_manifold",
@@ -1407,7 +2081,27 @@
     "iso": "parts/intake_manifold__iso.png",
     "inplace": "parts/intake_manifold__inplace.png",
     "section": "parts/intake_manifold__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.66,
+     "y": 0.782,
+     "text_ar": "المجرى، الهوا بيوزع على الأسطوانات"
+    },
+    {
+     "n": 2,
+     "x": 0.715,
+     "y": 0.492,
+     "text_ar": "جسم المانيفولد، لو اتشرخ الهوا يزيد"
+    },
+    {
+     "n": 3,
+     "x": 0.549,
+     "y": 0.416,
+     "text_ar": "فتحة الأسطوانة، الوشرة بتمنع تسريب الهوا"
+    }
+   ]
   },
   {
    "id": "fuel_rail",
@@ -1443,7 +2137,27 @@
     "iso": "parts/fuel_rail__iso.png",
     "inplace": "parts/fuel_rail__inplace.png",
     "section": "parts/fuel_rail__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.181,
+     "y": 0.353,
+     "text_ar": "الماسورة، البنزين تحت ضغط هنا"
+    },
+    {
+     "n": 2,
+     "x": 0.242,
+     "y": 0.421,
+     "text_ar": "مدخل البنزين، الوصلة لو رخيت بنزين ينزل"
+    },
+    {
+     "n": 3,
+     "x": 0.695,
+     "y": 0.616,
+     "text_ar": "فتحة البخاخ، البخاخ بيركب هنا"
+    }
+   ]
   },
   {
    "id": "injectors",
@@ -1482,7 +2196,27 @@
     "iso": "parts/injectors__iso.png",
     "inplace": "parts/injectors__inplace.png",
     "section": "parts/injectors__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.818,
+     "y": 0.603,
+     "text_ar": "طرف البخاخ، بيرش البنزين جوه السحب"
+    },
+    {
+     "n": 2,
+     "x": 0.86,
+     "y": 0.68,
+     "text_ar": "وش البخاخ، الوشرة بتمنع تسريب بنزين"
+    },
+    {
+     "n": 3,
+     "x": 0.207,
+     "y": 0.363,
+     "text_ar": "فيشة البخاخ، لو بايظة الأسطوانة تفصل"
+    }
+   ]
   },
   {
    "id": "exhaust_manifold",
@@ -1518,7 +2252,27 @@
     "iso": "parts/exhaust_manifold__iso.png",
     "inplace": "parts/exhaust_manifold__inplace.png",
     "section": "parts/exhaust_manifold__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.629,
+     "y": 0.625,
+     "text_ar": "مجرى العادم، الحرارة بتمدد المعدن"
+    },
+    {
+     "n": 2,
+     "x": 0.728,
+     "y": 0.502,
+     "text_ar": "فتحة الراس، لو الوشرة باظت صوت يطلع"
+    },
+    {
+     "n": 3,
+     "x": 0.536,
+     "y": 0.67,
+     "text_ar": "جسم المانيفولد، لو اتشرخ صوت وزعيق"
+    }
+   ]
   },
   {
    "id": "cat",
@@ -1555,7 +2309,27 @@
     "iso": "parts/cat__iso.png",
     "inplace": "parts/cat__inplace.png",
     "section": "parts/cat__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.63,
+     "y": 0.525,
+     "text_ar": "جسم الكات، لو اتسد العربية تفقد قوة"
+    },
+    {
+     "n": 2,
+     "x": 0.532,
+     "y": 0.539,
+     "text_ar": "وش الكات، الحرارة عالية هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.475,
+     "y": 0.365,
+     "text_ar": "الشبكة الداخلية، لو اتكسرت زنة تطلع"
+    }
+   ]
   },
   {
    "id": "o2_sensor",
@@ -1592,7 +2366,27 @@
     "iso": "parts/o2_sensor__iso.png",
     "inplace": "parts/o2_sensor__inplace.png",
     "section": "parts/o2_sensor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.231,
+     "y": 0.679,
+     "text_ar": "طرف الحساس، بيدخل جوه العادم"
+    },
+    {
+     "n": 2,
+     "x": 0.61,
+     "y": 0.332,
+     "text_ar": "الجسم، فيه السخان والفيشة"
+    },
+    {
+     "n": 3,
+     "x": 0.306,
+     "y": 0.574,
+     "text_ar": "الوش، الوشرة بتمنع تسريب العادم"
+    }
+   ]
   },
   {
    "id": "spark_plugs",
@@ -1636,7 +2430,27 @@
     "iso": "parts/spark_plugs__iso.png",
     "inplace": "parts/spark_plugs__inplace.png",
     "section": "parts/spark_plugs__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.213,
+     "y": 0.371,
+     "text_ar": "العازل، لو اتشرخ الشرارة تهرب"
+    },
+    {
+     "n": 2,
+     "x": 0.616,
+     "y": 0.533,
+     "text_ar": "الجسم السداسي، بيتشد في الراس"
+    },
+    {
+     "n": 3,
+     "x": 0.866,
+     "y": 0.562,
+     "text_ar": "السن، لونه بيقول حالة الاحتراق"
+    }
+   ]
   },
   {
    "id": "ignition_coils",
@@ -1680,7 +2494,27 @@
     "iso": "parts/ignition_coils__iso.png",
     "inplace": "parts/ignition_coils__inplace.png",
     "section": "parts/ignition_coils__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.244,
+     "y": 0.32,
+     "text_ar": "فيشة الكويل، لو بايظة الأسطوانة تفصل"
+    },
+    {
+     "n": 2,
+     "x": 0.862,
+     "y": 0.517,
+     "text_ar": "الجسم، الكويل بيطلع جهد عالي"
+    },
+    {
+     "n": 3,
+     "x": 0.741,
+     "y": 0.483,
+     "text_ar": "الوش، بيقعد على البوجيه"
+    }
+   ]
   },
   {
    "id": "starter",
@@ -1720,7 +2554,27 @@
     "iso": "parts/starter__iso.png",
     "inplace": "parts/starter__inplace.png",
     "section": "parts/starter__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.233,
+     "y": 0.443,
+     "text_ar": "وش المارش، جواه المحرك الكهربائي"
+    },
+    {
+     "n": 2,
+     "x": 0.505,
+     "y": 0.438,
+     "text_ar": "جسم المارش، جواه السولينويد"
+    },
+    {
+     "n": 3,
+     "x": 0.739,
+     "y": 0.735,
+     "text_ar": "ترس المارش، بيعشق في ترس الفلام"
+    }
+   ]
   },
   {
    "id": "alternator",
@@ -1760,7 +2614,27 @@
     "iso": "parts/alternator__iso.png",
     "inplace": "parts/alternator__inplace.png",
     "section": "parts/alternator__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.408,
+     "y": 0.344,
+     "text_ar": "جسم الدينامو، جواه العضو الدوار"
+    },
+    {
+     "n": 2,
+     "x": 0.689,
+     "y": 0.449,
+     "text_ar": "فتحة التهوية، لو اتسدت سخنت"
+    },
+    {
+     "n": 3,
+     "x": 0.575,
+     "y": 0.741,
+     "text_ar": "قاعدة الدينامو، بتتربط على البلوك"
+    }
+   ]
   },
   {
    "id": "crank_sensor",
@@ -1798,7 +2672,27 @@
     "iso": "parts/crank_sensor__iso.png",
     "inplace": "parts/crank_sensor__inplace.png",
     "section": "parts/crank_sensor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.683,
+     "y": 0.57,
+     "text_ar": "الفيشة، لو بايظة العربية تقف"
+    },
+    {
+     "n": 2,
+     "x": 0.272,
+     "y": 0.523,
+     "text_ar": "وش الحساس، بيقرا من ترس الفلام"
+    },
+    {
+     "n": 3,
+     "x": 0.577,
+     "y": 0.539,
+     "text_ar": "الجسم، لازم يبقى قريب من السنان"
+    }
+   ]
   },
   {
    "id": "cam_sensor",
@@ -1836,7 +2730,27 @@
     "iso": "parts/cam_sensor__iso.png",
     "inplace": "parts/cam_sensor__inplace.png",
     "section": "parts/cam_sensor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.707,
+     "y": 0.625,
+     "text_ar": "الفيشة، لو بايظة التوقيت يخرف"
+    },
+    {
+     "n": 2,
+     "x": 0.361,
+     "y": 0.29,
+     "text_ar": "وش الحساس، بيقرا من الكام"
+    },
+    {
+     "n": 3,
+     "x": 0.616,
+     "y": 0.601,
+     "text_ar": "الجسم، الزيت والوسخ بيمنعوا القراية"
+    }
+   ]
   },
   {
    "id": "knock_sensor",
@@ -1873,7 +2787,27 @@
     "iso": "parts/knock_sensor__iso.png",
     "inplace": "parts/knock_sensor__inplace.png",
     "section": "parts/knock_sensor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.431,
+     "y": 0.646,
+     "text_ar": "الجسم، بيحس بخبط الموتور"
+    },
+    {
+     "n": 2,
+     "x": 0.502,
+     "y": 0.598,
+     "text_ar": "الفيشة، لو بايظة الموتور يسقف"
+    },
+    {
+     "n": 3,
+     "x": 0.598,
+     "y": 0.567,
+     "text_ar": "الوش، لازم يبقى ماسك على البلوك"
+    }
+   ]
   },
   {
    "id": "oil_pan",
@@ -1911,7 +2845,27 @@
     "iso": "parts/oil_pan__iso.png",
     "inplace": "parts/oil_pan__inplace.png",
     "section": "parts/oil_pan__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.604,
+     "y": 0.734,
+     "text_ar": "حرف الكارتير، بيتحكم على البلوك"
+    },
+    {
+     "n": 2,
+     "x": 0.412,
+     "y": 0.672,
+     "text_ar": "من جوه، الزيت بيتجمع هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.734,
+     "y": 0.617,
+     "text_ar": "قاع الكارتير، طبة التفريغ في الآخر"
+    }
+   ]
   },
   {
    "id": "oil_cap",
@@ -1947,7 +2901,27 @@
     "iso": "parts/oil_cap__iso.png",
     "inplace": "parts/oil_cap__inplace.png",
     "section": "parts/oil_cap__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.207,
+     "y": 0.497,
+     "text_ar": "غطا الزيت، بيتلف وبيتحل"
+    },
+    {
+     "n": 2,
+     "x": 0.31,
+     "y": 0.708,
+     "text_ar": "الوشرة، لو بايظة زيت ينقط"
+    },
+    {
+     "n": 3,
+     "x": 0.622,
+     "y": 0.727,
+     "text_ar": "الحرف، لو اتكسر الغطا يطير"
+    }
+   ]
   },
   {
    "id": "drain_plug",
@@ -1983,7 +2957,27 @@
     "iso": "parts/drain_plug__iso.png",
     "inplace": "parts/drain_plug__inplace.png",
     "section": "parts/drain_plug__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.41,
+     "y": 0.306,
+     "text_ar": "راس الطبة، بيتلف بمفتاح"
+    },
+    {
+     "n": 2,
+     "x": 0.723,
+     "y": 0.294,
+     "text_ar": "وش الطبة، الوشرة بتمنع التنقيط"
+    },
+    {
+     "n": 3,
+     "x": 0.731,
+     "y": 0.422,
+     "text_ar": "السن، لو اتكسر الزيت ينزل كله"
+    }
+   ]
   },
   {
    "id": "oil_pickup",
@@ -2020,7 +3014,27 @@
     "iso": "parts/oil_pickup__iso.png",
     "inplace": "parts/oil_pickup__inplace.png",
     "section": "parts/oil_pickup__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.784,
+     "y": 0.8,
+     "text_ar": "المصفاة، بتسحب الزيت من القاع"
+    },
+    {
+     "n": 2,
+     "x": 0.501,
+     "y": 0.451,
+     "text_ar": "الماسورة، لو اتشرخت الزيت ما يوصلش"
+    },
+    {
+     "n": 3,
+     "x": 0.733,
+     "y": 0.672,
+     "text_ar": "وش المصفاة، لو اتسدت الموتور يزنق"
+    }
+   ]
   },
   {
    "id": "oil_pump",
@@ -2056,7 +3070,27 @@
     "iso": "parts/oil_pump__iso.png",
     "inplace": "parts/oil_pump__inplace.png",
     "section": "parts/oil_pump__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.363,
+     "y": 0.275,
+     "text_ar": "جسم الطلمبة، التروس بيلفوا جواه"
+    },
+    {
+     "n": 2,
+     "x": 0.389,
+     "y": 0.356,
+     "text_ar": "وش الطلمبة، بيتحكم على البلوك"
+    },
+    {
+     "n": 3,
+     "x": 0.469,
+     "y": 0.599,
+     "text_ar": "من جوه، الزيت بيتضغط هنا"
+    }
+   ]
   },
   {
    "id": "oil_filter",
@@ -2093,7 +3127,27 @@
     "iso": "parts/oil_filter__iso.png",
     "inplace": "parts/oil_filter__inplace.png",
     "section": "parts/oil_filter__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.376,
+     "y": 0.422,
+     "text_ar": "جسم الفلتر، الورق جواه"
+    },
+    {
+     "n": 2,
+     "x": 0.567,
+     "y": 0.764,
+     "text_ar": "الحرف، لو اتكسر زيت ينزل"
+    },
+    {
+     "n": 3,
+     "x": 0.386,
+     "y": 0.412,
+     "text_ar": "الوشرة، الوشرة بتمنع التنقيط"
+    }
+   ]
   },
   {
    "id": "dipstick",
@@ -2130,7 +3184,27 @@
     "iso": "parts/dipstick__iso.png",
     "inplace": "parts/dipstick__inplace.png",
     "section": "parts/dipstick__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.527,
+     "y": 0.097,
+     "text_ar": "المقبض، بتسحبه عشان تقيس"
+    },
+    {
+     "n": 2,
+     "x": 0.499,
+     "y": 0.403,
+     "text_ar": "العلامة، بين الحد الأدنى والأقصى"
+    },
+    {
+     "n": 3,
+     "x": 0.482,
+     "y": 0.647,
+     "text_ar": "العمود، لازم يقعد في مكانه"
+    }
+   ]
   },
   {
    "id": "oil_pressure_switch",
@@ -2166,7 +3240,27 @@
     "iso": "parts/oil_pressure_switch__iso.png",
     "inplace": "parts/oil_pressure_switch__inplace.png",
     "section": "parts/oil_pressure_switch__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.73,
+     "y": 0.412,
+     "text_ar": "الفيشة، لو بايظة لمبة الزيت تنور"
+    },
+    {
+     "n": 2,
+     "x": 0.39,
+     "y": 0.452,
+     "text_ar": "الجسم، بيحس بضغط الزيت"
+    },
+    {
+     "n": 3,
+     "x": 0.229,
+     "y": 0.608,
+     "text_ar": "السن، بيركب في البلوك"
+    }
+   ]
   },
   {
    "id": "water_pump",
@@ -2203,7 +3297,27 @@
     "iso": "parts/water_pump__iso.png",
     "inplace": "parts/water_pump__inplace.png",
     "section": "parts/water_pump__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.729,
+     "y": 0.494,
+     "text_ar": "البكرة، السير بيلفها"
+    },
+    {
+     "n": 2,
+     "x": 0.36,
+     "y": 0.284,
+     "text_ar": "الجسم، الماية بتدخل هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.233,
+     "y": 0.584,
+     "text_ar": "الوش، الوشرة بتمنع تسريب الماية"
+    }
+   ]
   },
   {
    "id": "thermostat",
@@ -2239,7 +3353,27 @@
     "iso": "parts/thermostat__iso.png",
     "inplace": "parts/thermostat__inplace.png",
     "section": "parts/thermostat__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.251,
+     "y": 0.398,
+     "text_ar": "الوش، بيتحكم على الهوزينج"
+    },
+    {
+     "n": 2,
+     "x": 0.431,
+     "y": 0.415,
+     "text_ar": "الصمام، بيفتح لما الموتور يسخن"
+    },
+    {
+     "n": 3,
+     "x": 0.754,
+     "y": 0.444,
+     "text_ar": "القرص، بيسد الماية وهي باردة"
+    }
+   ]
   },
   {
    "id": "thermostat_housing",
@@ -2275,7 +3409,27 @@
     "iso": "parts/thermostat_housing__iso.png",
     "inplace": "parts/thermostat_housing__inplace.png",
     "section": "parts/thermostat_housing__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.178,
+     "y": 0.382,
+     "text_ar": "الوش، بيتحكم على البلوك"
+    },
+    {
+     "n": 2,
+     "x": 0.361,
+     "y": 0.382,
+     "text_ar": "الفتحة، الثرموستات بيركب هنا"
+    },
+    {
+     "n": 3,
+     "x": 0.692,
+     "y": 0.401,
+     "text_ar": "الخروج، الماية بتخرج للرادياتير"
+    }
+   ]
   },
   {
    "id": "coolant_sensor",
@@ -2311,7 +3465,27 @@
     "iso": "parts/coolant_sensor__iso.png",
     "inplace": "parts/coolant_sensor__inplace.png",
     "section": "parts/coolant_sensor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.574,
+     "y": 0.795,
+     "text_ar": "الفيشة، بتوصل القراية للكمبيوتر"
+    },
+    {
+     "n": 2,
+     "x": 0.501,
+     "y": 0.631,
+     "text_ar": "الجسم، بيركب في الهوزينج"
+    },
+    {
+     "n": 3,
+     "x": 0.358,
+     "y": 0.771,
+     "text_ar": "الوش، بيقرا حرارة الماية"
+    }
+   ]
   },
   {
    "id": "crank_pulley",
@@ -2348,7 +3522,27 @@
     "iso": "parts/crank_pulley__iso.png",
     "inplace": "parts/crank_pulley__inplace.png",
     "section": "parts/crank_pulley__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.353,
+     "y": 0.478,
+     "text_ar": "المجرى، السير بيمشي فيه"
+    },
+    {
+     "n": 2,
+     "x": 0.499,
+     "y": 0.72,
+     "text_ar": "الوش، الوشرة بتمنع الخروج"
+    },
+    {
+     "n": 3,
+     "x": 0.605,
+     "y": 0.714,
+     "text_ar": "الفتحة، بتتثبت على الكرنك"
+    }
+   ]
   },
   {
    "id": "belt",
@@ -2385,7 +3579,27 @@
     "iso": "parts/belt__iso.png",
     "inplace": "parts/belt__inplace.png",
     "section": "parts/belt__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.31,
+     "y": 0.478,
+     "text_ar": "الجسم، بيلف البكرات كلها"
+    },
+    {
+     "n": 2,
+     "x": 0.594,
+     "y": 0.536,
+     "text_ar": "المجرى الداخلي، لازم يبقى في مكانه"
+    },
+    {
+     "n": 3,
+     "x": 0.65,
+     "y": 0.471,
+     "text_ar": "الحرف، لو اتقطع السير يطير"
+    }
+   ]
   },
   {
    "id": "belt_tensioner",
@@ -2422,7 +3636,27 @@
     "iso": "parts/belt_tensioner__iso.png",
     "inplace": "parts/belt_tensioner__inplace.png",
     "section": "parts/belt_tensioner__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.477,
+     "y": 0.615,
+     "text_ar": "البكرة، السير بيلف عليها"
+    },
+    {
+     "n": 2,
+     "x": 0.382,
+     "y": 0.655,
+     "text_ar": "الزنبرك، بيشد السير على طول"
+    },
+    {
+     "n": 3,
+     "x": 0.615,
+     "y": 0.264,
+     "text_ar": "الجسم، بيتثبت على البلوك"
+    }
+   ]
   },
   {
    "id": "idler_pulley",
@@ -2459,7 +3693,27 @@
     "iso": "parts/idler_pulley__iso.png",
     "inplace": "parts/idler_pulley__inplace.png",
     "section": "parts/idler_pulley__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.4,
+     "y": 0.494,
+     "text_ar": "البكرة، السير بيلف عليها"
+    },
+    {
+     "n": 2,
+     "x": 0.601,
+     "y": 0.693,
+     "text_ar": "الفتحة، بتلف على بلية"
+    },
+    {
+     "n": 3,
+     "x": 0.62,
+     "y": 0.484,
+     "text_ar": "الوش، بيمنع السير يخرج"
+    }
+   ]
   },
   {
    "id": "ac_compressor",
@@ -2496,7 +3750,27 @@
     "iso": "parts/ac_compressor__iso.png",
     "inplace": "parts/ac_compressor__inplace.png",
     "section": "parts/ac_compressor__section.png"
-   }
+   },
+   "points": [
+    {
+     "n": 1,
+     "x": 0.655,
+     "y": 0.51,
+     "text_ar": "البكرة، السير بيلفها"
+    },
+    {
+     "n": 2,
+     "x": 0.378,
+     "y": 0.367,
+     "text_ar": "الجسم، الكباس جواه"
+    },
+    {
+     "n": 3,
+     "x": 0.787,
+     "y": 0.318,
+     "text_ar": "الفيشة، بتشغل الكلتش"
+    }
+   ]
   }
  ]
 }
