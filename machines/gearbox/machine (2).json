@@ -1,0 +1,1199 @@
+{
+ "id": "gearbox-manual5",
+ "title_ar": "ناقل حركة يدوي ٥ سرعات (ترانزاكسل)",
+ "title_en": "5-speed manual transaxle",
+ "summary_ar": "ناقل حركة يدوي ٥ سرعات من نوع ترانزاكسل: عمود دخل وعمود خرج، ٥ أزواج تروس دائمة التعشيق و٣ سينكرو، وترس رجوع بترس وسيط، وترس نهائي بيلف ديفرنشال جوه نفس العلبة. نسب السرعات محسوبة من عدد أسنان التروس في الموديل: الأول ٤.١٧:١ (٥٠/١٢)، التاني ٢.٣٠:١ (٤٦/٢٠)، التالت ١.٤٣:١ (٤٣/٣٠)، الرابع ١.٠٨:١ (٤١/٣٨)، الخامس ٠.٨٥:١ (٤٠/٤٧) — أوفر درايف، والرجوع ٣.١٨:١ عن طريق ترس وسيط ٢٤ سنة. الموديل عام مش موديل عربية معينة.",
+ "model": "gearbox.glb",
+ "source": {
+  "model_name": "Engine-X",
+  "model_url": "https://engx3d.com/3d-models/",
+  "model_license": "CC BY-NC 4.0 — Engine-X by Parth Parmar (engx3d.com)",
+  "note": "أسماء القطع من الموديل الأصلي، والنص العربي مكتوب هنا. الأرقام (عدد الأسنان والنسب) محسوبة من الموديل نفسه، وأي رقم مش متأكد منه مذكور صريح إنه تقديري."
+ },
+ "units": "meters",
+ "up_axis": "Y",
+ "systems": [
+  {
+   "id": "housing",
+   "name_ar": "الهاوسنج والأغطية",
+   "name_en": "Housing and covers",
+   "subs": [
+    {
+     "id": "h_all",
+     "name_ar": "الهاوسنج والأغطية"
+    }
+   ]
+  },
+  {
+   "id": "input",
+   "name_ar": "عمود الدخل",
+   "name_en": "Input shaft",
+   "subs": [
+    {
+     "id": "i_all",
+     "name_ar": "عمود الدخل"
+    }
+   ]
+  },
+  {
+   "id": "gears",
+   "name_ar": "التروس ونقل الحركة",
+   "name_en": "Gears",
+   "subs": [
+    {
+     "id": "g_pairs",
+     "name_ar": "أزواج التروس"
+    },
+    {
+     "id": "g_reverse",
+     "name_ar": "تروس الرجوع"
+    }
+   ]
+  },
+  {
+   "id": "sync",
+   "name_ar": "السينكرو والفرامل المخروطية",
+   "name_en": "Synchromesh",
+   "subs": [
+    {
+     "id": "s_all",
+     "name_ar": "السينكرو"
+    }
+   ]
+  },
+  {
+   "id": "shift",
+   "name_ar": "الفوركات وقضبان التعشيق",
+   "name_en": "Shift mechanism",
+   "subs": [
+    {
+     "id": "sh_all",
+     "name_ar": "الفوركات والقضبان"
+    }
+   ]
+  },
+  {
+   "id": "output",
+   "name_ar": "عمود الخرج والترس النهائي",
+   "name_en": "Output shaft and final drive",
+   "subs": [
+    {
+     "id": "o_all",
+     "name_ar": "عمود الخرج والترس النهائي"
+    }
+   ]
+  },
+  {
+   "id": "diff",
+   "name_ar": "الديفرنشال جوه الفتيس",
+   "name_en": "Differential in the gearbox",
+   "subs": [
+    {
+     "id": "d_all",
+     "name_ar": "الديفرنشال"
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "gearbox_housing",
+   "mesh": [
+    "gearbox_housing"
+   ],
+   "name_ar": "جسم الفتيس",
+   "name_ar_short": "الهاوسنج",
+   "name_en": "Gearbox housing",
+   "name_en_tech": "Transaxle casing",
+   "system": "housing",
+   "sub": "h_all",
+   "order": 1,
+   "layer": 0,
+   "function": "العلبة اللي شايلة كل الأعمدة والتروس في مكانها بالظبط، وجواها بيتحبس الزيت اللي بيزيّت كل حاجة. وبتتثبت على الموتور من ناحية، وعلى شاسيه العربية من ناحية تانية.",
+   "failure": "لو اتشرخ من خبطة أو من حرارة، الزيت يبتدي ينقط، وأول ما الزيت يقل تسمع ونة بتزيد مع السرعة، وبعدها التروس تتأكل وتزنق. ولو اتشرخ في مكان قريب من رولمان بلي، العمود يتحرك ويبوّظ التروس كلها.",
+   "location": "العلبة الكبيرة اللي كل حاجة جواها، بين الموتور والعجل.",
+   "recognize": "بلوك ألومنيوم رمادي تقيل، فيه أضلاع تقوية بارزة على الجنب، وطبة زيت من تحت، وفتحة كبيرة من ناحية الموتور.",
+   "view": "front",
+   "synonyms_ar": [
+    "علبة التروس",
+    "جسم الجيربوكس",
+    "شاسيه الفتيس",
+    "العلبة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.498,
+     0.195,
+     -0.845
+    ]
+   },
+   "images": {
+    "iso": "parts/gearbox_housing__iso.png",
+    "inplace": "parts/gearbox_housing__inplace.png",
+    "section": "parts/gearbox_housing__section.png"
+   }
+  },
+  {
+   "id": "clutch_housing",
+   "mesh": [
+    "clutch_housing"
+   ],
+   "name_ar": "بيت الكلتش",
+   "name_ar_short": "الجرس",
+   "name_en": "Clutch housing",
+   "name_en_tech": "Bell housing",
+   "system": "housing",
+   "sub": "h_all",
+   "order": 2,
+   "layer": 0,
+   "function": "بيوصل الفتيس بالموتور، وبيغطي الكلتش والحدافة، وبيتشال عليه المارش. ده اللي بيخلي الموتور والفتيس حتة واحدة.",
+   "failure": "شرخ في الجرس أو مسامير مرتخية = رجة في العربية وونة بتزيد مع التحميل، وأحياناً تسريب زيت من السيل. ولو اتكسر خالص المارش مايلقاش حاجة يتسند عليها.",
+   "location": "الجزء اللي على شكل جرس في مقدمة الفتيس، ناحية الموتور.",
+   "recognize": "شكل جرس واسع من ناحية، وضيق من ناحية الفتيس، وفيه خرم أو مكان للمارش على الجنب.",
+   "view": "front",
+   "synonyms_ar": [
+    "جرس الكلتش",
+    "بيت الحدافة",
+    "الجرس"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     -0.931,
+     0.02,
+     0.365
+    ]
+   },
+   "images": {
+    "iso": "parts/clutch_housing__iso.png",
+    "inplace": "parts/clutch_housing__inplace.png",
+    "section": "parts/clutch_housing__section.png"
+   }
+  },
+  {
+   "id": "end_cover",
+   "mesh": [
+    "end_cover"
+   ],
+   "name_ar": "غطا الفتيس",
+   "name_ar_short": "الغطا",
+   "name_en": "End cover",
+   "name_en_tech": "End cover",
+   "system": "housing",
+   "sub": "h_all",
+   "order": 3,
+   "layer": 0,
+   "function": "بيقفل الجزء الخلفي من الفتيس، وبيتشال عليه رولمان بلي عمود الخرج. من غيره الزيت كله ينزل والفتيس يبوظ.",
+   "failure": "الوشرة (الجوان) بتبوظ = تنقيط زيت من ورا. ولو الغطا اتلوى، رولمان بلي عمود الخرج يبوظ وتسمع ونة.",
+   "location": "آخر الفتيس من ناحية العجل، عكس الموتور.",
+   "recognize": "غطا معدني مستطيل أو دائري ورا الفتيس، ماسك بمسامير على الأطراف.",
+   "view": "rear",
+   "synonyms_ar": [
+    "غطا الفتيس الخلفي",
+    "الغطا الخلفي"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0.981,
+     0.076,
+     0.179
+    ]
+   },
+   "images": {
+    "iso": "parts/end_cover__iso.png",
+    "inplace": "parts/end_cover__inplace.png",
+    "section": "parts/end_cover__section.png"
+   }
+  },
+  {
+   "id": "plugs",
+   "mesh": [
+    "plugs"
+   ],
+   "name_ar": "طبات الزيت",
+   "name_ar_short": "الطبات",
+   "name_en": "Drain and filler plugs",
+   "name_en_tech": "Drain / fill plugs",
+   "system": "housing",
+   "sub": "h_all",
+   "order": 4,
+   "layer": 0,
+   "function": "طبة من تحت لتفريغ الزيت، وطبة على الجنب لتعبئة الزيت. الطبة الجانبية هي نفسها مقياس المستوى: الزيت بيتملى لحد ما يفضل سايح من فتحتها.",
+   "failure": "لو اتسدت أو السداسي بتاعها اتهرى، مش هتعرف تظبط مستوى الزيت. ولو الوشرة بتاعتها باظت، تنقيط زيت مستمر تحت العربية.",
+   "location": "على جسم الفتيس: واحدة في أقل نقطة من تحت، وواحدة على الجنب فوق شوية.",
+   "recognize": "طبتين معدنية صغيرة برأس سداسي (ألن)، واحدة تحت خالص وواحدة على الجنب.",
+   "view": "front",
+   "synonyms_ar": [
+    "طبة التفريغ",
+    "طبة التعبئة",
+    "طبات الزيت"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0.752,
+     -0.296,
+     0.588
+    ]
+   },
+   "images": {
+    "iso": "parts/plugs__iso.png",
+    "inplace": "parts/plugs__inplace.png",
+    "section": "parts/plugs__section.png"
+   }
+  },
+  {
+   "id": "input_shaft",
+   "mesh": [
+    "input_shaft"
+   ],
+   "name_ar": "عمود الدخل",
+   "name_ar_short": "عمود الدخل",
+   "name_en": "Input shaft",
+   "name_en_tech": "Input shaft",
+   "system": "input",
+   "sub": "i_all",
+   "order": 1,
+   "layer": 2,
+   "function": "ده العمود اللي بياخد الحركة من الكلتش ويدخلها الفتيس. عليه تروس السرعات (التروس اللي بتلف معاه على طول). كل الحركة اللي جوه الفتيس بتبدأ من هنا.",
+   "failure": "لو السن اللي بيدخل في الكلتش اتأكل، الكلتش يبقى بيزحلق والحركة ما توصلش. ولو اتلوى، الفتيس يزعق ويهز. رولمان بليه لو باظ، ونة مستمرة.",
+   "location": "جوه الفتيس، داخل من ناحية الموتور، فوق عمود الخرج.",
+   "recognize": "عمود رفيع طرفه اللي بره فيه سن أو مشرشر بيدخل في الكلتش، وعليه تروس صغيرة مثبتة.",
+   "view": "front",
+   "synonyms_ar": [
+    "عمود الكلتش",
+    "عمود الدخل",
+    "الإدخال"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.007,
+     0.055,
+     0.998
+    ]
+   },
+   "images": {
+    "iso": "parts/input_shaft__iso.png",
+    "inplace": "parts/input_shaft__inplace.png",
+    "section": "parts/input_shaft__section.png"
+   }
+  },
+  {
+   "id": "input_bearings",
+   "mesh": [
+    "input_bearings"
+   ],
+   "name_ar": "رولمان بلي عمود الدخل",
+   "name_ar_short": "رولمان الدخل",
+   "name_en": "Input shaft bearings",
+   "name_en_tech": "Input shaft bearings",
+   "system": "input",
+   "sub": "i_all",
+   "order": 2,
+   "layer": 3,
+   "function": "بيشيل عمود الدخل من الطرفين ويخليه يلف بسهولة من غير ما يحك في الجسم. من غيره العمود بيقع على المعدن ويبوظ.",
+   "failure": "صوت ونة أو زعيق مستمر، بيقل أو بيسكت لما تدوس دبرياج (لأن العمود بيقف). ده أشهر علامة على رولمان الدخل.",
+   "location": "حلقتين على طرفي عمود الدخل، واحدة ناحية الكلتش وواحدة جوه.",
+   "recognize": "حلقة معدنية مدورة فيها كور صغيرة، بتلاقيها راكبة على طرف العمود جوه الجسم.",
+   "view": "front",
+   "synonyms_ar": [
+    "رولمان عمود الدخل",
+    "بلي الدخل"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.27,
+     0.053,
+     0.961
+    ]
+   },
+   "images": {
+    "iso": "parts/input_bearings__iso.png",
+    "inplace": "parts/input_bearings__inplace.png",
+    "section": "parts/input_bearings__section.png"
+   }
+  },
+  {
+   "id": "gear_1_drive",
+   "mesh": [
+    "gear_1_drive"
+   ],
+   "name_ar": "ترس الأول الصغير",
+   "name_ar_short": "ترس ١",
+   "name_en": "1st gear drive gear (12 teeth)",
+   "name_en_tech": "1st speed input gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 1,
+   "layer": 2,
+   "function": "أصغر ترس على عمود الدخل، ١٢ سنة. بيدور مع العمود على طول. لما يعشق في ترس الأول الكبير، النسبة تطلع ٤.١٧:١ — أقصى عزم وأقل سرعة، وده اللي بيحرك العربية من الثبات.",
+   "failure": "سن مكسور أو متآكل = زعيق في الأول وناچ (قفش) وأنت بتطلع. ولو السن اتكسر، الترس بيلف في الهوا والعربية ما تتحركش في الأول.",
+   "location": "أول ترس على عمود الدخل من ناحية الموتور، أصغر ترس في الفتيس.",
+   "recognize": "أصغر ترس على عمود الدخل، ١٢ سنة واضحة، أسنانه مايلة شوية (helical).",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الأول",
+    "ترس أول سرعة",
+    "ترس ١٢ سنة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.557,
+     0.046,
+     0.829
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_1_drive__iso.png",
+    "inplace": "parts/gear_1_drive__inplace.png",
+    "section": "parts/gear_1_drive__section.png"
+   }
+  },
+  {
+   "id": "gear_1_driven",
+   "mesh": [
+    "gear_1_driven"
+   ],
+   "name_ar": "ترس الأول الكبير",
+   "name_ar_short": "الأول الكبير",
+   "name_en": "1st gear driven gear (50 teeth)",
+   "name_en_tech": "1st speed output gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 2,
+   "layer": 2,
+   "function": "ترس كبير ٥٠ سنة على عمود الخرج، بيلف حر على العمود لحد ما تتشبك فيه السينكرو. لما يتشبك، بياخد الحركة من ترس الأول الصغير ويطلعها بعزم كبير وسرعة قليلة.",
+   "failure": "أسنانه بتتكسر من العنف أو من قلة الزيت = زعيق قوي في الأول ورفض يعشق. لو اتكسر سن، العربية تنط في الأول وتزعق كل ما تطلع.",
+   "location": "أكبر ترس على عمود الخرج من ناحية الموتور، بيلف حر على العمود.",
+   "recognize": "أكبر ترس في مجموعة التروس (٥٠ سنة)، شكله عريض، وجنبه السينكرو بتاع ١-٢.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس أول سرعة الكبير",
+    "ترس ٥٠ سنة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.995,
+     0.081,
+     0.058
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_1_driven__iso.png",
+    "inplace": "parts/gear_1_driven__inplace.png",
+    "section": "parts/gear_1_driven__section.png"
+   }
+  },
+  {
+   "id": "gear_2_drive",
+   "mesh": [
+    "gear_2_drive"
+   ],
+   "name_ar": "ترس التاني الصغير",
+   "name_ar_short": "ترس ٢",
+   "name_en": "2nd gear drive gear (20 teeth)",
+   "name_en_tech": "2nd speed input gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 3,
+   "layer": 2,
+   "function": "٢٠ سنة على عمود الدخل. بيعشق في الترس الكبير بتاع التاني ويطلع نسبة ٢.٣٠:١ — أسرع من الأول، وعزم أقل.",
+   "failure": "زعيق في التاني بس، أو الترس بيخرج من التعشيق لوحده (pop out) — دي علامة على أسنان متآكلة أو سينكرو باظ.",
+   "location": "تاني ترس على عمود الدخل.",
+   "recognize": "ترس صغير ٢٠ سنة على عمود الدخل، جنب ترس الأول الصغير.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس التاني",
+    "ترس تاني سرعة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.041,
+     0.055,
+     0.998
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_2_drive__iso.png",
+    "inplace": "parts/gear_2_drive__inplace.png",
+    "section": "parts/gear_2_drive__section.png"
+   }
+  },
+  {
+   "id": "gear_2_driven",
+   "mesh": [
+    "gear_2_driven"
+   ],
+   "name_ar": "ترس التاني الكبير",
+   "name_ar_short": "التاني الكبير",
+   "name_en": "2nd gear driven gear (46 teeth)",
+   "name_en_tech": "2nd speed output gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 4,
+   "layer": 2,
+   "function": "٤٦ سنة على عمود الخرج، بيتشبك فيه السينكرو بتاع ١-٢ من الناحية التانية، وبيطلع نسبة ٢.٣٠:١.",
+   "failure": "أسنان متآكلة = زعيق وناچ في التاني. لو الفتيس بيخرج من التاني لوحده، دي غالباً أسنان الترس ده أو السينكرو.",
+   "location": "على عمود الخرج، جنب ترس الأول الكبير، والناحية التانية من سينكرو ١-٢.",
+   "recognize": "ترس عريض ٤٦ سنة على عمود الخرج، بينه وبين الأول الكبير السينكرو.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس تاني سرعة الكبير",
+    "ترس ٤٦ سنة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.0,
+     173.374,
+     0.0
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_2_driven__iso.png",
+    "inplace": "parts/gear_2_driven__inplace.png",
+    "section": "parts/gear_2_driven__section.png"
+   }
+  },
+  {
+   "id": "gear_3_drive",
+   "mesh": [
+    "gear_3_drive"
+   ],
+   "name_ar": "ترس التالت الصغير",
+   "name_ar_short": "ترس ٣",
+   "name_en": "3rd gear drive gear (30 teeth)",
+   "name_en_tech": "3rd speed input gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 5,
+   "layer": 2,
+   "function": "٣٠ سنة على عمود الدخل. بيعطي نسبة ١.٤٣:١ — سرعة متوسطة، ده اللي بتستخدمه في المدينة.",
+   "failure": "زعيق في التالت، أو الترس بيزحلق ويطلع من التعشيق.",
+   "location": "تالت ترس على عمود الدخل، في النص تقريباً.",
+   "recognize": "ترس ٣٠ سنة في وسط عمود الدخل.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس التالت",
+    "ترس تالت سرعة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.49,
+     0.048,
+     0.871
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_3_drive__iso.png",
+    "inplace": "parts/gear_3_drive__inplace.png",
+    "section": "parts/gear_3_drive__section.png"
+   }
+  },
+  {
+   "id": "gear_3_driven",
+   "mesh": [
+    "gear_3_driven"
+   ],
+   "name_ar": "ترس التالت الكبير",
+   "name_ar_short": "التالت الكبير",
+   "name_en": "3rd gear driven gear (43 teeth)",
+   "name_en_tech": "3rd speed output gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 6,
+   "layer": 2,
+   "function": "٤٣ سنة على عمود الخرج، بيتشبك فيه سينكرو ٣-٤، وبيطلع نسبة ١.٤٣:١.",
+   "failure": "زعيق وناچ في التالت، وأسنان مكسورة لو الفتيس بيتعشق بعنف.",
+   "location": "في وسط عمود الخرج، جنب سينكرو ٣-٤.",
+   "recognize": "ترس ٤٣ سنة في نص عمود الخرج.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس تالت سرعة الكبير",
+    "ترس ٤٣ سنة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.993,
+     0.097,
+     0.07
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_3_driven__iso.png",
+    "inplace": "parts/gear_3_driven__inplace.png",
+    "section": "parts/gear_3_driven__section.png"
+   }
+  },
+  {
+   "id": "gear_4_drive",
+   "mesh": [
+    "gear_4_drive"
+   ],
+   "name_ar": "ترس الرابع الصغير",
+   "name_ar_short": "ترس ٤",
+   "name_en": "4th gear drive gear (38 teeth)",
+   "name_en_tech": "4th speed input gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 7,
+   "layer": 2,
+   "function": "٣٨ سنة على عمود الدخل. نسبة ١.٠٨:١، يعني تقريباً ١:١ — ده ترس السفر على سرعة عالية.",
+   "failure": "صوت في الرابع بس، أو خروج من التعشيق على الطريق السريع — ده خطر لأنك بتلاقي الفتيس في الفاضي فجأة.",
+   "location": "رابع ترس على عمود الدخل، ناحية عمود الخرج من بره.",
+   "recognize": "ترس ٣٨ سنة على عمود الدخل، حجمه قريب من الترس اللي قصاده على عمود الخرج.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الرابع",
+    "ترس رابع سرعة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.787,
+     0.034,
+     0.616
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_4_drive__iso.png",
+    "inplace": "parts/gear_4_drive__inplace.png",
+    "section": "parts/gear_4_drive__section.png"
+   }
+  },
+  {
+   "id": "gear_4_driven",
+   "mesh": [
+    "gear_4_driven"
+   ],
+   "name_ar": "ترس الرابع الكبير",
+   "name_ar_short": "الرابع الكبير",
+   "name_en": "4th gear driven gear (41 teeth)",
+   "name_en_tech": "4th speed output gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 8,
+   "layer": 2,
+   "function": "٤١ سنة على عمود الخرج. بيتشبك فيه سينكرو ٣-٤، وبيطلع نسبة ١.٠٨:١ — أقرب حاجة للـ١:١.",
+   "failure": "خروج من التعشيق (pop out) وده بيبقى واضح على السرعات العالية، وزعيق عند التعشيق.",
+   "location": "على عمود الخرج، جنب سينكرو ٣-٤ من الناحية التانية.",
+   "recognize": "ترس ٤١ سنة على عمود الخرج، وحجمه قريب جداً من ترس الرابع الصغير اللي قصاده.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس رابع سرعة الكبير",
+    "ترس ٤١ سنة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.999,
+     0.043,
+     0.031
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_4_driven__iso.png",
+    "inplace": "parts/gear_4_driven__inplace.png",
+    "section": "parts/gear_4_driven__section.png"
+   }
+  },
+  {
+   "id": "gear_5_drive",
+   "mesh": [
+    "gear_5_drive"
+   ],
+   "name_ar": "ترس الخامس الصغير",
+   "name_ar_short": "ترس ٥",
+   "name_en": "5th gear drive gear (47 teeth)",
+   "name_en_tech": "5th speed input gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 9,
+   "layer": 2,
+   "function": "٤٧ سنة على عمود الدخل، أكبر من الترس اللي قصاده. ده اللي بيعمل Overdrive: نسبة ٠.٨٥:١، يعني عمود الخرج بيلف أسرع من عمود الدخل — توفير بنزين على الطريق السريع.",
+   "failure": "صوت في الخامس واهتزاز على السرعات العالية، أو خروج من التعشيق.",
+   "location": "آخر ترس على عمود الدخل، في أبعد نقطة عن الموتور.",
+   "recognize": "ترس ٤٧ سنة على عمود الدخل، أكبر من الترس اللي قصاده على عمود الخرج — ده سر Overdrive.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الخامس",
+    "ترس خامس سرعة",
+    "أوفر درايف"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0.88,
+     0.026,
+     0.475
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_5_drive__iso.png",
+    "inplace": "parts/gear_5_drive__inplace.png",
+    "section": "parts/gear_5_drive__section.png"
+   }
+  },
+  {
+   "id": "gear_5_driven",
+   "mesh": [
+    "gear_5_driven"
+   ],
+   "name_ar": "ترس الخامس الكبير",
+   "name_ar_short": "الخامس الكبير",
+   "name_en": "5th gear driven gear (40 teeth)",
+   "name_en_tech": "5th speed output gear",
+   "system": "gears",
+   "sub": "g_pairs",
+   "order": 10,
+   "layer": 2,
+   "function": "٤٠ سنة على عمود الخرج، أصغر من ترس الخامس الصغير، وده اللي بيخلي النسبة أقل من ١ (٠.٨٥:١).",
+   "failure": "صوت واهتزاز في الخامس، وخروج من التعشيق على السرعة العالية.",
+   "location": "آخر ترس على عمود الخرج.",
+   "recognize": "ترس ٤٠ سنة على عمود الخرج، أصغر من الترس اللي قصاده — عكس باقي السرعات.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس خامس سرعة الكبير",
+    "ترس ٤٠ سنة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.999,
+     0.03,
+     0.021
+    ]
+   },
+   "images": {
+    "iso": "parts/gear_5_driven__iso.png",
+    "inplace": "parts/gear_5_driven__inplace.png",
+    "section": "parts/gear_5_driven__section.png"
+   }
+  },
+  {
+   "id": "reverse_drive",
+   "mesh": [
+    "reverse_drive"
+   ],
+   "name_ar": "ترس الرجوع الصغير",
+   "name_ar_short": "ترس الرجوع",
+   "name_en": "Reverse drive gear (11 teeth)",
+   "name_en_tech": "Reverse input gear",
+   "system": "gears",
+   "sub": "g_reverse",
+   "order": 11,
+   "layer": 2,
+   "function": "١١ سنة على عمود الدخل، أصغر ترس في الفتيس. بياخد الحركة من عمود الدخل ويديها لترس الوسيط (idler) اللي بيعكس الاتجاه.",
+   "failure": "زعيق قوي في الرجوع بس — أشهر شكوى. أسنانه بتتكسر بسرعة لو بتعشق الرجوع والعربية لسه بتتحرك.",
+   "location": "على عمود الدخل، في آخر الفتيس، أصغر ترس.",
+   "recognize": "أصغر ترس في الفتيس (١١ سنة)، أسنانه مستقيمة (spur) مش مايلة.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الرجوع",
+    "ترس المارشدير",
+    "ترس ١١ سنة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.24,
+     0.053,
+     0.969
+    ]
+   },
+   "images": {
+    "iso": "parts/reverse_drive__iso.png",
+    "inplace": "parts/reverse_drive__inplace.png",
+    "section": "parts/reverse_drive__section.png"
+   }
+  },
+  {
+   "id": "reverse_driven",
+   "mesh": [
+    "reverse_driven"
+   ],
+   "name_ar": "ترس الرجوع الكبير",
+   "name_ar_short": "رجوع كبير",
+   "name_en": "Reverse driven gear (35 teeth)",
+   "name_en_tech": "Reverse output gear",
+   "system": "gears",
+   "sub": "g_reverse",
+   "order": 12,
+   "layer": 2,
+   "function": "٣٥ سنة على عمود الخرج. بياخد الحركة من الترس الوسيط (مش من عمود الدخل مباشرة)، وبكده اتجاه الدوران بيتعكس والعربية تتحرك لورا.",
+   "failure": "زعيق أو رفض يعشق في الرجوع، وأحياناً صوت تكتكة لو سن مكسور.",
+   "location": "على عمود الخرج في آخر الفتيس، جنب ترس الخامس الكبير.",
+   "recognize": "ترس ٣٥ سنة على عمود الخرج، أسنانه مستقيمة، وموجود في آخر الفتيس.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الرجوع الكبير",
+    "ترس مارشدير الكبير",
+    "ترس ٣٥ سنة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.983,
+     0.151,
+     0.107
+    ]
+   },
+   "images": {
+    "iso": "parts/reverse_driven__iso.png",
+    "inplace": "parts/reverse_driven__inplace.png",
+    "section": "parts/reverse_driven__section.png"
+   }
+  },
+  {
+   "id": "reverse_idler",
+   "mesh": [
+    "reverse_idler"
+   ],
+   "name_ar": "الترس الوسيط للرجوع",
+   "name_ar_short": "الترس الوسيط",
+   "name_en": "Reverse idler gear and shaft",
+   "name_en_tech": "Reverse idler",
+   "system": "gears",
+   "sub": "g_reverse",
+   "order": 13,
+   "layer": 2,
+   "function": "الترس ده بيقف في النص بين ترس الرجوع الصغير والكبير، ووظيفته الوحيدة إنه يعكس اتجاه الدوران — عشان كده الرجوع ليه ٣ تروس مش ٢. راكب على عمود صغير بتاعه.",
+   "failure": "زعيق في الرجوع وأحياناً قفش. لو العمود الصغير بتاعه اتأكل، الترس يتحرك من مكانه وما يعشقش الرجوع خالص.",
+   "location": "في آخر الفتيس، بعيد عن مجموعة التروس الرئيسية، على عمود صغير لوحده.",
+   "recognize": "ترس ٢٤ سنة على عمود قصير لوحده، واقف على جنب مجموعة التروس.",
+   "view": "front",
+   "synonyms_ar": [
+    "ترس الرجوع الوسيط",
+    "الأيدلر",
+    "ترس العكس"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.244,
+     0.511,
+     0.824
+    ]
+   },
+   "images": {
+    "iso": "parts/reverse_idler__iso.png",
+    "inplace": "parts/reverse_idler__inplace.png",
+    "section": "parts/reverse_idler__section.png"
+   }
+  },
+  {
+   "id": "sync_1_2",
+   "mesh": [
+    "sync_1_2"
+   ],
+   "name_ar": "سينكرو الأول والتاني",
+   "name_ar_short": "سينكرو ١-٢",
+   "name_en": "1-2 synchroniser hub and sleeve",
+   "name_en_tech": "1-2 synchro assembly",
+   "system": "sync",
+   "sub": "s_all",
+   "order": 1,
+   "layer": 3,
+   "function": "مجموعة الهب والجلبة اللي بتقعد على عمود الخرج. لما تحرك عصا الفتيس، الجلبة تزحلق على الهب وتشبك في الترس المطلوب. وظيفته الأساسية إنه يوفّق سرعة الترس مع العمود قبل ما السن يشبك — عشان ما تسمعش خبط وناچ.",
+   "failure": "لو اتآكل، تحس بخبطة أو ناچ وأنت بتعشق الأول والتاني، وأحياناً الترس يطلع من التعشيق. أحياناً بيبقى بيصفر في الحياد.",
+   "location": "على عمود الخرج بين ترس الأول الكبير وترس التاني الكبير.",
+   "recognize": "حلقة معدنية عريضة بجلبة بره، ماسكة الترسين الكبار من الناحيتين.",
+   "view": "front",
+   "synonyms_ar": [
+    "سينكرو ١-٢",
+    "السينكرو",
+    "هب وجلبة"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     -0.978,
+     0.17,
+     0.122
+    ]
+   },
+   "images": {
+    "iso": "parts/sync_1_2__iso.png",
+    "inplace": "parts/sync_1_2__inplace.png",
+    "section": "parts/sync_1_2__section.png"
+   }
+  },
+  {
+   "id": "sync_3_4",
+   "mesh": [
+    "sync_3_4"
+   ],
+   "name_ar": "سينكرو التالت والرابع",
+   "name_ar_short": "سينكرو ٣-٤",
+   "name_en": "3-4 synchroniser hub and sleeve",
+   "name_en_tech": "3-4 synchro assembly",
+   "system": "sync",
+   "sub": "s_all",
+   "order": 2,
+   "layer": 3,
+   "function": "نفس فكرة سينكرو ١-٢ بس للتالت والرابع. بيوفّق السرعة قبل تعشيق أي منهم.",
+   "failure": "ناچ وخبطة في التالت والرابع، وخصوصاً لو بتنزل من الرابع للتالت بسرعة. لو باظ خالص، الترس ما يعشقش إلا بعنف.",
+   "location": "على عمود الخرج بين ترس التالت الكبير وترس الرابع الكبير.",
+   "recognize": "حلقة تانية زي بتاعة ١-٢، في النص التاني من عمود الخرج.",
+   "view": "front",
+   "synonyms_ar": [
+    "سينكرو ٣-٤",
+    "سينكرو النص"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.676,
+     0.04,
+     0.736
+    ]
+   },
+   "images": {
+    "iso": "parts/sync_3_4__iso.png",
+    "inplace": "parts/sync_3_4__inplace.png",
+    "section": "parts/sync_3_4__section.png"
+   }
+  },
+  {
+   "id": "sync_5",
+   "mesh": [
+    "sync_5"
+   ],
+   "name_ar": "سينكرو الخامس",
+   "name_ar_short": "سينكرو ٥",
+   "name_en": "5 synchroniser hub and sleeve",
+   "name_en_tech": "5 synchro assembly",
+   "system": "sync",
+   "sub": "s_all",
+   "order": 3,
+   "layer": 3,
+   "function": "سينكرو صغير لسرعات الخامس، بيوفّق السرعة قبل التعشيق عشان ما يبقاش في ناچ على السرعات العالية.",
+   "failure": "ناچ وصوت في الخامس، وأحياناً ما يعشقش لو الجلبة اتآكلت.",
+   "location": "في آخر عمود الخرج، جنب ترس الخامس الكبير.",
+   "recognize": "حلقة سينكرو أصغر، في أبعد نقطة على عمود الخرج.",
+   "view": "front",
+   "synonyms_ar": [
+    "سينكرو الخامس",
+    "سينكرو ٥"
+   ],
+   "explode": {
+    "stage": 3,
+    "dir": [
+     0.909,
+     0.023,
+     0.417
+    ]
+   },
+   "images": {
+    "iso": "parts/sync_5__iso.png",
+    "inplace": "parts/sync_5__inplace.png",
+    "section": "parts/sync_5__section.png"
+   }
+  },
+  {
+   "id": "blocker_rings",
+   "mesh": [
+    "blocker_rings"
+   ],
+   "name_ar": "الفرامل المخروطية",
+   "name_ar_short": "البلوكر رينج",
+   "name_en": "Blocker rings",
+   "name_en_tech": "Baulk / blocker rings",
+   "system": "sync",
+   "sub": "s_all",
+   "order": 4,
+   "layer": 3,
+   "function": "حلقات نحاس أو فايبر على شكل مخروط، بتقعد بين السينكرو والترس. أول ما تحاول تعشق، المخروط بيحك في الترس ويسرّعه أو يبطّاه لحد ما السرعتين يتساووا، وبعد كده بس السن يقدر يشبك. ده اللي بيمنع الخبطة والزعيق.",
+   "failure": "أشهر عَرَض: ناچ (قفش) وأنت بتعشق، وأحياناً صوت خبط. لو الحلقة اتآكلت خالص، الترس ما يعشقش والعربية تفضل في الفاضي.",
+   "location": "حلقة صغيرة بين كل سينكرو والترس اللي جنبه — ٥ حلقات في الفتيس.",
+   "recognize": "حلقات نحاسية/برونزية رفيعة، كل واحدة ملزوقة في وش الترس.",
+   "view": "front",
+   "synonyms_ar": [
+    "حلقات السينكرو",
+    "الفرامل المخروطية",
+    "بلوكر رينج",
+    "حلقات النحاس"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.719,
+     0.062,
+     0.692
+    ]
+   },
+   "images": {
+    "iso": "parts/blocker_rings__iso.png",
+    "inplace": "parts/blocker_rings__inplace.png",
+    "section": "parts/blocker_rings__section.png"
+   }
+  },
+  {
+   "id": "shift_forks",
+   "mesh": [
+    "shift_forks"
+   ],
+   "name_ar": "فوركات التعشيق",
+   "name_ar_short": "الفوركات",
+   "name_en": "Shift forks",
+   "name_en_tech": "Shift forks",
+   "system": "shift",
+   "sub": "sh_all",
+   "order": 1,
+   "layer": 1,
+   "function": "القطعة اللي بتزحلق الجلبة بتاعة السينكرو ناحية الترس المطلوب. الفورك بيقعد في مجرى على الجلبة، ولما تتحرك عصا الفتيس الفورك هو اللي بينقل الحركة دي.",
+   "failure": "لو اتآكل طرف الفورك، الجلبة ما تتحركش كفاية والترس ما يعشقش أو يخرج من التعشيق لوحده. وأحياناً الفورك يتلوى فيخلي التعشيق تقيل.",
+   "location": "فوق الأعمدة، كل فورك راكب على قضيب تعشيق، وفيه ٣ فوركات (١-٢، ٣-٤، ٥).",
+   "recognize": "قطعة معدنية على شكل شوكة (حرف U) بتقعد في مجرى على الجلبة.",
+   "view": "top",
+   "synonyms_ar": [
+    "فورك التعشيق",
+    "شوكة التعشيق",
+    "الفوركات"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.701,
+     0.487,
+     0.522
+    ]
+   },
+   "images": {
+    "iso": "parts/shift_forks__iso.png",
+    "inplace": "parts/shift_forks__inplace.png",
+    "section": "parts/shift_forks__section.png"
+   }
+  },
+  {
+   "id": "shift_rails",
+   "mesh": [
+    "shift_rails"
+   ],
+   "name_ar": "قضبان التعشيق",
+   "name_ar_short": "القضبان",
+   "name_en": "Shift rails",
+   "name_en_tech": "Shift rails",
+   "system": "shift",
+   "sub": "sh_all",
+   "order": 2,
+   "layer": 1,
+   "function": "القضبان اللي الفوركات بتتحرك عليها للأمام والخلف. كل قضيب فيه حتة (interlock) بتمنع إنك تعشق سرعتين في نفس الوقت — وده اللي بيحمي الفتيس من الزنق.",
+   "failure": "القضيب بيلزق أو بيتلوى = عصا الفتيس تبقى تقيلة أو ما تدخلش في سرعة. لو الـinterlock باظ، تقدر تعشق سرعتين مع بعض والفتيس يزنق ويقف.",
+   "location": "٣ قضبان + قضيب للرجوع، راكبين في جسم الفتيس فوق الأعمدة.",
+   "recognize": "عصا معدنية طويلة ماسكة الفورك، بتتحرك لورا وقدام.",
+   "view": "top",
+   "synonyms_ar": [
+    "قضيب التعشيق",
+    "قضبان الفوركات",
+    "الريلز"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     0.523,
+     0.668,
+     0.529
+    ]
+   },
+   "images": {
+    "iso": "parts/shift_rails__iso.png",
+    "inplace": "parts/shift_rails__inplace.png",
+    "section": "parts/shift_rails__section.png"
+   }
+  },
+  {
+   "id": "output_shaft",
+   "mesh": [
+    "output_shaft"
+   ],
+   "name_ar": "عمود الخرج",
+   "name_ar_short": "عمود الخرج",
+   "name_en": "Output shaft",
+   "name_en_tech": "Output shaft",
+   "system": "output",
+   "sub": "o_all",
+   "order": 1,
+   "layer": 2,
+   "function": "العمود اللي بياخد الحركة من التروس الكبيرة ويطلعها للترس النهائي، ومنه للعجل. كل التروس الكبيرة بتلف حر عليه لحد ما السينكرو يشبكها فيه.",
+   "failure": "لو اتلوى أو رولمانه باظ، ونة واهتزاز في كل السرعات، وأحياناً تسريب زيت من السيل الخلفي.",
+   "location": "جوه الفتيس، تحت عمود الدخل، وبيمتد لآخر الفتيس.",
+   "recognize": "العمود التخين اللي عليه كل التروس الكبيرة والسينكروات، وطرفه بيطلع من الغطا الخلفي.",
+   "view": "rear",
+   "synonyms_ar": [
+    "عمود الخرج",
+    "عمود المخرج",
+    "العمود التاني"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.992,
+     0.104,
+     0.075
+    ]
+   },
+   "images": {
+    "iso": "parts/output_shaft__iso.png",
+    "inplace": "parts/output_shaft__inplace.png",
+    "section": "parts/output_shaft__section.png"
+   }
+  },
+  {
+   "id": "output_bearings",
+   "mesh": [
+    "output_bearings"
+   ],
+   "name_ar": "رولمان بلي عمود الخرج",
+   "name_ar_short": "رولمان الخرج",
+   "name_en": "Output shaft bearings",
+   "name_en_tech": "Output shaft bearings",
+   "system": "output",
+   "sub": "o_all",
+   "order": 2,
+   "layer": 3,
+   "function": "بيشيل عمود الخرج من الطرفين. ده اللي بيستحمل الحمل الكبير لأن العمود ده هو اللي بيطلع الحركة للعجل.",
+   "failure": "ونة قوية في كل السرعات، وبتزيد مع السرعة مش مع الدبرياج (عكس رولمان الدخل). وأحياناً تسريب زيت.",
+   "location": "حلقتين على طرفي عمود الخرج، واحدة جوه وواحدة في الغطا الخلفي.",
+   "recognize": "حلقة معدنية فيها كور، على طرف عمود الخرج — الطرف الخلفي بيبان لما تشيل الغطا.",
+   "view": "rear",
+   "synonyms_ar": [
+    "رولمان عمود الخرج",
+    "بلي الخرج"
+   ],
+   "explode": {
+    "stage": 1,
+    "dir": [
+     0.988,
+     0.127,
+     0.092
+    ]
+   },
+   "images": {
+    "iso": "parts/output_bearings__iso.png",
+    "inplace": "parts/output_bearings__inplace.png",
+    "section": "parts/output_bearings__section.png"
+   }
+  },
+  {
+   "id": "final_drive",
+   "mesh": [
+    "final_drive"
+   ],
+   "name_ar": "الترس النهائي",
+   "name_ar_short": "الترس النهائي",
+   "name_en": "Final drive gear (69 teeth)",
+   "name_en_tech": "Final drive gear",
+   "system": "output",
+   "sub": "o_all",
+   "order": 3,
+   "layer": 3,
+   "function": "ترس كبير ٦٩ سنة على عمود الخرج، بيلف الديفرنشال. ده آخر حاجة في سلسلة نقل الحركة جوه الفتيس، وبيضاعف العزم مرة أخيرة قبل ما الحركة توصل للعجل.",
+   "failure": "ونة عميقة في كل السرعات، وأحياناً زعيق عند الرفع من البنزين. لو سن اتكسر، صوت خبط قوي والعربية ما تتحركش.",
+   "location": "في آخر الفتيس، بيلف جسم الديفرنشال.",
+   "recognize": "أكبر ترس في الفتيس (٦٩ سنة)، ملزوق في جسم الديفرنشال.",
+   "view": "rear",
+   "synonyms_ar": [
+    "الترس النهائي",
+    "ترس الفاينال",
+    "ترس ٦٩ سنة"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.653,
+     0.03,
+     -0.757
+    ]
+   },
+   "images": {
+    "iso": "parts/final_drive__iso.png",
+    "inplace": "parts/final_drive__inplace.png",
+    "section": "parts/final_drive__section.png"
+   }
+  },
+  {
+   "id": "diff_case",
+   "mesh": [
+    "diff_case"
+   ],
+   "name_ar": "جسم الديفرنشال",
+   "name_ar_short": "الديفرنشال",
+   "name_en": "Differential case",
+   "name_en_tech": "Differential case",
+   "system": "diff",
+   "sub": "d_all",
+   "order": 1,
+   "layer": 3,
+   "function": "جسم بيلف مع الترس النهائي، وجواه تروس صغيرة (spider gears) بتسمح للعجلتين يلفوا بسرعات مختلفة لما تاخد منحنى. من غيره، أي كاوتش بيلف نفس سرعة التاني والعربية تنط وتزحلق في الملفات.",
+   "failure": "ونة في الملفات بس، أو خبط لما تلف الدركسيون. لو التروس الصغيرة جواه اتكسرت، العجلتين يقفشوا أو العربية ما تتحركش خالص.",
+   "location": "جوه الفتيس، في آخر عمود الخرج، ملزوق في الترس النهائي.",
+   "recognize": "جسم معدني مدور جواه تروس صغيرة، وماسك فيه عمودين للعجل.",
+   "view": "rear",
+   "synonyms_ar": [
+    "الديفرنشال",
+    "جسم الديف",
+    "الترس التفاضلي"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.422,
+     0.036,
+     -0.906
+    ]
+   },
+   "images": {
+    "iso": "parts/diff_case__iso.png",
+    "inplace": "parts/diff_case__inplace.png",
+    "section": "parts/diff_case__section.png"
+   }
+  },
+  {
+   "id": "drive_flanges",
+   "mesh": [
+    "drive_flanges"
+   ],
+   "name_ar": "فلانشات الخرج",
+   "name_ar_short": "الفلانشات",
+   "name_en": "Drive flanges",
+   "name_en_tech": "Output flanges",
+   "system": "diff",
+   "sub": "d_all",
+   "order": 2,
+   "layer": 1,
+   "function": "القطعتين اللي بيخرج منهم عمود العجل (نص عمود) يمين وشمال. الفلانش هو اللي بيوصّل حركة الديفرنشال بعمود العجل.",
+   "failure": "لو الصواميل مرتخية، رجة في العربية وخصوصاً في الملفات، وصوت خبط. لو السيل باظ، زيت بينقط على العجل.",
+   "location": "على جنب الفتيس يمين وشمال، وبيخرج منهم عمود العجل.",
+   "recognize": "قرص معدني مدور فيه خرم مسامير، على جنب الفتيس، ورايح منه عمود للعجل.",
+   "view": "rear",
+   "synonyms_ar": [
+    "فلانش العجل",
+    "فلانشات الخرج",
+    "أذرع الخرج"
+   ],
+   "explode": {
+    "stage": 2,
+    "dir": [
+     -0.384,
+     0.037,
+     -0.923
+    ]
+   },
+   "images": {
+    "iso": "parts/drive_flanges__iso.png",
+    "inplace": "parts/drive_flanges__inplace.png",
+    "section": "parts/drive_flanges__section.png"
+   }
+  }
+ ]
+}
