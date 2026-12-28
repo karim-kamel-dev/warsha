@@ -16,11 +16,21 @@
   "name_ar": "ناقل حركة يدوي",
   "name_en": "Manual gearbox",
   "kind": "transmission",
-  "parts": 48,
+  "parts": 30,
   "systems": 7,
   "status": "ready",
   "machine": "machines/gearbox/machine.json",
-  "rig": "machines/gearbox/rig.json",
-  "model": "machines/gearbox/engine.glb"
+  "model": "machines/gearbox/gearbox.glb"
+ },
+ {
+  "id": "differential",
+  "name_ar": "ديفرنشال خلفي (كرونة)",
+  "name_en": "Rear differential",
+  "kind": "drivetrain",
+  "parts": 28,
+  "systems": 6,
+  "status": "ready",
+  "machine": "machines/differential/machine.json",
+  "model": "machines/differential/differential.glb"
  }
 ]

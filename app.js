@@ -3,6 +3,8 @@ import { OrbitControls } from './OrbitControls.js';
 import { GLTFLoader } from './GLTFLoader.js';
 import { RoomEnvironment } from './RoomEnvironment.js';
 import { MeshoptDecoder } from './meshopt_decoder.module.js';
+window.addEventListener('error', e => { document.title = 'ERR ' + (e.message || '') + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', e => { document.title = 'REJ ' + (e.reason && (e.reason.message || e.reason)); });
 import { LESSONS } from './lessons.js';
 
 const $ = (s) => document.querySelector(s);
@@ -20,7 +22,7 @@ const VIEW_DIRS = {
 
 const S = {
   machine: null, rig: null, parts: [], byId: new Map(), systems: [],
-  system: null, selected: null, isolated: false, running: false, theta: 0, rpm: 1,
+  system: null, selected: null, isolated: false, point: null, running: false, theta: 0, rpm: 1,
   explodeTarget: 0, explodeNow: 0, explodeTween: null,
   sectionOn: false, sectionAxis: 'x', sectionValue: 0,
   records: [], byMesh: new Map(), unitRecords: new Map(),
@@ -128,7 +130,20 @@ async function openMachine(entry) {
     S.systems = machine.systems;
     $('#mTitle').textContent = machine.title_ar;
     $('#mSub').textContent = `${machine.parts.length} قطعة · ${machine.systems.length} أنظمة`;
-    S.rig = await getJSON('./' + (entry.rig || 'rig.json'));
+    /* لو الحزمة مش معلّمة غلاف: نعتبر الهاوسنج والأغطية غلاف عشان تنشف وانت بتفكك */
+    if (machine.parts && !machine.parts.some(x => x.shell)) {
+      for (const pt of machine.parts) {
+        if ((pt.layer || 0) <= 1 && /(housing|cover|casing|case|bell)/i.test(pt.id)) pt.shell = true;
+      }
+    }
+    S.rig = null;
+    if (entry.rig) {
+      try { S.rig = await getJSON('./' + entry.rig); }
+      catch (e) { console.warn('مفيش ريج للماكينة دي:', e.message); S.rig = null; }
+    }
+    const canRun = !!(S.rig && S.rig.kin);
+    const runBtnEl = document.querySelector('[data-tool="run"]');
+    if (runBtnEl) runBtnEl.classList.toggle('hidden', !canRun);
     buildSystemsRail();
     buildPartsList();
     buildLessons();
@@ -141,6 +156,7 @@ async function openMachine(entry) {
     fitView('iso', true);
     render3dHome();
     startLoop();
+
   } catch (e) {
     console.error(e);
     $('#loadingText').textContent = 'حصلت مشكلة في التحميل: ' + e.message;
@@ -153,8 +169,8 @@ function loadModel(url) {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     loader.load(url, (gltf) => {
-      buildRecords(gltf.scene);
-      resolve();
+      try { buildRecords(gltf.scene); resolve(); }
+      catch (err) { console.error('فشل تجهيز الموديل:', err); reject(err); }
     }, (ev) => {
       if (ev.total) $('#loadBar').style.width = Math.round(10 + 85 * ev.loaded / ev.total) + '%';
     }, reject);
@@ -172,7 +188,12 @@ function buildRecords(gltfScene) {
   for (const mesh of nodes) {
     const name = mesh.name;
     if (hideList.some(h => norm(h) === norm(name))) { mesh.visible = false; mesh.userData.hidden = true; continue; }
-    const unitId = unitByMesh.get(name) || unitByMesh.get(norm(name)) || null;
+    let unitId = unitByMesh.get(name) || unitByMesh.get(norm(name)) || null;
+    if (!unitId) {
+      /* النود ممكن يكون فيه أكتر من بريميتيف بأسماء مختلفة: نطلع لفوق لحد ما نلاقي اسم قطعة */
+      let o = mesh.parent;
+      while (o && !unitId) { unitId = unitByMesh.get(o.name) || unitByMesh.get(norm(o.name)) || null; o = o.parent; }
+    }
     let bone = boneById.get(name);
     if (!bone) {
       // nodes without rig data: keep them still, borrow their unit's first move set
@@ -218,9 +239,18 @@ function buildRecords(gltfScene) {
     if (!S.unitRecords.has(unitId)) S.unitRecords.set(unitId, []);
     S.unitRecords.get(unitId).push(rec);
   }
+  root.add(gltfScene);
+  /* الموديلات بتيجي بمقاسات مختلفة (المحرك ٠.٦ وحدة، الفتيس ~٤٥٠): نوحّد المقاس عشان الكاميرا والإضاءة تشتغل لكل ماكينة */
+  gltfScene.updateMatrixWorld(true);
+  const preBox = new THREE.Box3().setFromObject(gltfScene);
+  const preSize = preBox.getSize(new THREE.Vector3());
+  const maxDim = Math.max(preSize.x, preSize.y, preSize.z) || 1;
+  if (maxDim > 5 || maxDim < 0.1) {
+    gltfScene.scale.multiplyScalar(1 / maxDim);
+    gltfScene.updateMatrixWorld(true);
+  }
   const sc = gltfScene.getWorldScale(new THREE.Vector3());
   S.sceneScale = sc.x || 1;
-  root.add(gltfScene);
   const whole = new THREE.Box3();
   for (const rec of S.records) {
     if (!rec.mesh.geometry.boundingBox) rec.mesh.geometry.computeBoundingBox();
@@ -329,7 +359,7 @@ function updateTransforms() {
   const K = S.rig?.kin;
   for (const rec of S.records) {
     explodeOffset(rec, S.explodeNow, rec.offset);
-    const inv = 1 / (S.sceneScale || 1);
+    const inv = 1; /* الإزاحات محسوبة في نفس مساحة المشهد بعد توحيد المقاس */
     const kin = K ? kinMatrix(K, rec, S.theta, mK) : mK.identity();
     rec.holder.matrix.makeTranslation(rec.offset.x * inv, rec.offset.y * inv, rec.offset.z * inv).multiply(kin);
     rec.holder.matrixWorldNeedsUpdate = true;
@@ -361,6 +391,10 @@ function startLoop() {
       }
     }
     if (S.running) S.theta = (S.theta + dt * 120) % 720;  // 120°/s ≈ محرك بطيء تقدر تشوفه
+    if (S.running && S.selected) {
+      const g = 0.55 + 0.32 * (0.5 + 0.5 * Math.sin(S.theta * 0.12));
+      for (const rec of S.records) if (rec.unit === S.selected) rec.mat.emissiveIntensity = g;
+    }
     if (S.fly) {
       const f = S.fly, k = clamp01((t - f.t0) / f.dur), e = smooth(k);
       camera.position.lerpVectors(f.fromP, f.toP, e);
@@ -487,6 +521,7 @@ function focusUnit(uid) {
 
 /* ---------------- selection + highlight ---------------- */
 function select(uid, opts = {}) {
+  if (uid !== S.selected) S.point = null;
   S.selected = uid;
   if (uid && opts.expose !== false) {
     const p = S.byId.get(uid);
@@ -608,22 +643,62 @@ function renderPartCard(uid) {
   if (!p) return;
   const sys = S.systems.find(s => s.id === p.system);
   const card = $('#partCard');
-  card.innerHTML = `
+  const pts = Array.isArray(p.points) ? p.points.filter(pt => pt && pt.text_ar) : [];
+  const head = `
     <h2>${fmt(p.name_ar)}</h2>
     <span class="en">${fmt(p.name_en)}</span>
     <div class="chips">
       <span class="chip sys">${sys ? sys.name_ar : ''}</span>
       <span class="chip">الطبقة ${p.layer}</span>
-    </div>
-    ${partImages(p)}
-    ${p.function ? `<div class="blk"><h3>وظيفته</h3><p>${p.function}</p></div>` : ''}
-    ${p.failure ? `<div class="blk"><h3>لما يبوظ</h3><p>${p.failure}</p></div>` : ''}
-    ${(p.recognize || p.location) ? `<div class="blk"><h3>مكانه وإزاي تعرفه</h3><p>${p.recognize || p.location}</p></div>` : ''}
+    </div>`;
+  const acts = `
     <div class="acts">
-      <button class="primary" id="isolateBtn">${S.isolated ? 'رجّع باقي القطع' : 'اعزل القطعة دي'}</button>
+      <button id="isolateBtn">${S.isolated ? 'رجّع باقي القطع' : 'اعزل القطعة دي'}</button>
       <button id="prevPart">القطعة اللي قبل</button>
       <button id="nextPart">القطعة اللي بعد</button>
     </div>`;
+
+  if (pts.length) {
+    /* كارت بالنقاط: صورة كبيرة + أرقام على الصورة + سطر واحد لكل رقم */
+    const base = './' + (S.baseDir || '');
+    const iso = (p.images && (p.images.iso || p.images.section)) || '';
+    card.innerHTML = `${head}
+      <div class="hotwrap">
+        <img class="hotimg" src="${base}${iso}" alt="${fmt(p.name_ar)}">
+        ${(S.rig && S.rig.kin) ? `<button class="hotrun${S.running ? ' on' : ''}" id="runBtn">${S.running ? '⏸ وقّف' : '▶ شغّل'}</button>` : ''}
+        ${pts.map(pt => `<button class="hot" data-n="${pt.n}" style="left:${(pt.x * 100).toFixed(2)}%;top:${(pt.y * 100).toFixed(2)}%" aria-label="نقطة ${pt.n}">${pt.n}</button>`).join('')}
+      </div>
+      <div class="hotlist">
+        ${pts.map(pt => `<button class="hotrow" data-n="${pt.n}"><b>${pt.n}</b><span>${fmt(pt.text_ar)}</span></button>`).join('')}
+      </div>
+      ${acts}`;
+    const pickPoint = (n) => {
+      S.point = n || null;
+      card.querySelectorAll('.hot').forEach(b => {
+        const on = !!n && b.dataset.n === String(n);
+        b.classList.toggle('on', on);
+        b.classList.toggle('dim', !!n && !on);
+      });
+      card.querySelectorAll('.hotrow').forEach(b => b.classList.toggle('on', !!n && b.dataset.n === String(n)));
+    };
+    card.querySelectorAll('.hot').forEach(b => {
+      b.onclick = () => pickPoint(b.dataset.n === String(S.point) ? null : b.dataset.n);
+    });
+    card.querySelectorAll('.hotrow').forEach(b => {
+      b.onclick = () => pickPoint(b.dataset.n === String(S.point) ? null : b.dataset.n);
+    });
+    pickPoint(S.point);
+  } else {
+    card.innerHTML = `${head}
+      ${partImages(p)}
+      ${p.function ? `<div class="blk"><h3>وظيفته</h3><p>${p.function}</p></div>` : ''}
+      ${p.failure ? `<div class="blk"><h3>لما يبوظ</h3><p>${p.failure}</p></div>` : ''}
+      ${(p.recognize || p.location) ? `<div class="blk"><h3>مكانه وإزاي تعرفه</h3><p>${p.recognize || p.location}</p></div>` : ''}
+      ${acts}`;
+  }
+
+  const rb = $('#runBtn');
+  if (rb) rb.onclick = () => { setRun(!S.running); renderPartCard(uid); };
   $('#isolateBtn').onclick = () => { S.isolated = !S.isolated; applyHighlight(); renderPartCard(uid); };
   $('#prevPart').onclick = () => stepPart(-1);
   $('#nextPart').onclick = () => stepPart(1);
@@ -882,6 +957,12 @@ buildHome();
     await openMachine(list.find(m => m.id === pick) || list[0]);
     if (q.get('run') === '1') setRun(true);
     if (q.has('explode')) { setExplode(Number(q.get('explode'))); if (q.get('instant') === '1') { S.explodeNow = Number(q.get('explode')); S.explodeTween = null; } }
+    if (q.get('pt')) {
+      setTimeout(() => {
+        const r = document.querySelector('#partCard .hotrow[data-n="' + q.get('pt') + '"]');
+        if (r) r.click();
+      }, 900);
+    }
     if (q.get('lb')) {
       setTimeout(() => {
         const im = document.querySelectorAll('#partCard .pimg img');
